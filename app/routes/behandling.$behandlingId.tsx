@@ -19,7 +19,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const rapporteringPersonIdPromise = hentRapporteringPersonId(request, oppgave.person.ident);
   const personOppgaver = await hentPersonOppgaver(request, oppgave.person.ident);
   const antallOppgaver = filtrerOppgaverTilBehandling(personOppgaver).length;
-  const meldingOmVedtakPromise = hentMeldingOmVedtakHtml(request, oppgave.oppgaveId);
+  const meldingOmVedtakPromise =
+    oppgave.behandlingType === "KLAGE"
+      ? hentMeldingOmVedtakHtml(request, oppgave.oppgaveId)
+      : undefined;
 
   return { oppgave, rapporteringPersonIdPromise, antallOppgaver, meldingOmVedtakPromise };
 }
