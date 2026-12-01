@@ -4,7 +4,6 @@ import { add } from "date-fns";
 import { useParams } from "react-router";
 
 import { OpplysningPeriodeInput } from "~/components/opplysning-periode-input/OpplysningPeriodeInput";
-import { useOpplysningLagret } from "~/hooks/useOpplysningLagret";
 import {
   formaterTilNorskDato,
   maxGyldigTilOgMedDato,
@@ -21,7 +20,6 @@ interface IProps {
 
 export function OpplysningPeriodeTabellNyPeriode(props: IProps) {
   const { behandlingId } = useParams();
-  const opplysningLagret = useOpplysningLagret();
 
   const sisteOpplysningPeriodeTilOgMedDato =
     props.opplysning.perioder[props.opplysning.perioder.length - 1]?.gyldigTilOgMed;
@@ -30,8 +28,7 @@ export function OpplysningPeriodeTabellNyPeriode(props: IProps) {
     method: "post",
     submitSource: "state",
     schema: hentValideringForNyOpplysningPeriodeSkjema(props.opplysning.datatype),
-    onSubmitSuccess: async (responseData) => {
-      await opplysningLagret(responseData);
+    onSubmitSuccess: () => {
       props.setPeriodeUnderRedigering(undefined);
     },
     defaultValues: {

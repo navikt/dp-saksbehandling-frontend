@@ -16,7 +16,11 @@ export function BehandlingSidepanel() {
   const { behandling } = useBehandling();
   const { oppgave, underKontroll } = useOppgave();
   const { featureFlags } = useTypedRouteLoaderData("root");
-  const { data: vurderinger, isPending, error } = useVurderingerQuery(behandling.behandlingId);
+  const {
+    data: vurderinger,
+    isPending,
+    error,
+  } = useVurderingerQuery(behandling.behandlingId, behandling.sistEndret);
   const [sidepanelTab, setSidepanelTab] = useState("avklaringer");
 
   const avklaringerInnhold = (
