@@ -18,6 +18,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: navikt/digestabot@v1.2
+        id: digestabot
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           team: teamdagpenger
+      - name: Enable auto-merge for Digestabot PRs
+        if: steps.digestabot.outputs.pull_request_number != ''
+        run: gh pr merge --auto --squash "$PR_NUMBER" --repo "$GITHUB_REPOSITORY"
+        env:
+          PR_NUMBER: ${{ steps.digestabot.outputs.pull_request_number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
