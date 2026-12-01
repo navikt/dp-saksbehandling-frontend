@@ -6,15 +6,15 @@ import { fetchVurderinger, opprettBehandlingFetch } from "./behandling";
 import { useTildelOppgaveMutation } from "./oppgave-hooks";
 import { ApiError } from "./util";
 
-export function vurderingerQueryOptions(behandlingId: string) {
+export function vurderingerQueryOptions(behandlingId: string, sistEndret: string) {
   return queryOptions({
-    queryKey: ["behandling", behandlingId, "vurderinger"],
+    queryKey: ["behandling", behandlingId, "vurderinger", sistEndret],
     queryFn: () => fetchVurderinger(behandlingId),
   });
 }
 
-export function useVurderingerQuery(behandlingId: string) {
-  return useQuery(vurderingerQueryOptions(behandlingId));
+export function useVurderingerQuery(behandlingId: string, sistEndret: string) {
+  return useQuery(vurderingerQueryOptions(behandlingId, sistEndret));
 }
 
 export function useOpprettBehandlingMutation() {

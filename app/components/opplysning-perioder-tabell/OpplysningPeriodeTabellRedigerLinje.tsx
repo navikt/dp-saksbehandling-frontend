@@ -3,7 +3,6 @@ import { useForm } from "@rvf/react-router";
 import { useParams } from "react-router";
 
 import { OpplysningPeriodeInput } from "~/components/opplysning-periode-input/OpplysningPeriodeInput";
-import { useOpplysningLagret } from "~/hooks/useOpplysningLagret";
 import {
   formaterTilNorskDato,
   maxGyldigTilOgMedDato,
@@ -22,14 +21,12 @@ interface IProps {
 
 export function OpplysningPeriodeTabellRedigerLinje(props: IProps) {
   const { behandlingId } = useParams();
-  const opplysningLagret = useOpplysningLagret();
 
   const periodeForm = useForm({
     method: "post",
     submitSource: "state",
     schema: hentValideringForEndreOpplysningPeriodeSkjema(props.periode.verdi.datatype),
-    onSubmitSuccess: async (responseData) => {
-      await opplysningLagret(responseData);
+    onSubmitSuccess: () => {
       props.setPeriodeUnderRedigering(undefined);
     },
     defaultValues: {
