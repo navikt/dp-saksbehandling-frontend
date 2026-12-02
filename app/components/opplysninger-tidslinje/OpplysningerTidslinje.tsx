@@ -163,10 +163,16 @@ export function OpplysningerTidslinje(props: IProps) {
                   key={index}
                   start={start}
                   end={slutt}
-                  status="info"
+                  status={props.relevantForResultat === false ? "neutral" : "info"}
                   icon={formaterOpplysningVerdi(periode.verdi)}
                 >
                   <div className={"flex gap-4"}>
+                    {props.relevantForResultat === false && (
+                      <div>
+                        <Detail textColor="subtle">Relevans</Detail>
+                        <BodyShort size="small">Ikke relevant</BodyShort>
+                      </div>
+                    )}
                     <div>
                       <Detail textColor={"subtle"}>Fra og med</Detail>
                       <BodyShort size={"small"}>
