@@ -14,10 +14,10 @@ import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
-    "\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      datoOpprettet\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n": typeof types.JournalpostDocument,
+    "\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      relevanteDatoer {\n        dato\n        datotype\n      }\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n": typeof types.JournalpostDocument,
 };
 const documents: Documents = {
-    "\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      datoOpprettet\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n": types.JournalpostDocument,
+    "\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      relevanteDatoer {\n        dato\n        datotype\n      }\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n": types.JournalpostDocument,
 };
 
 /**
@@ -37,7 +37,7 @@ export function graphql(source: string): unknown;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      datoOpprettet\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      datoOpprettet\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n"];
+export function graphql(source: "\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      relevanteDatoer {\n        dato\n        datotype\n      }\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  query journalpost($journalpostId: String!) {\n    journalpost(journalpostId: $journalpostId) {\n      journalpostId\n      tittel\n      relevanteDatoer {\n        dato\n        datotype\n      }\n      dokumenter {\n        dokumentInfoId\n        tittel\n        brevkode\n        originalJournalpostId\n        dokumentvarianter {\n          variantformat\n          saksbehandlerHarTilgang\n          skjerming\n        }\n      }\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

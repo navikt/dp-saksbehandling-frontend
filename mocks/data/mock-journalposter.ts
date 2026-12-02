@@ -1,11 +1,11 @@
 import type { JournalpostQuery } from "../../graphql/generated/saf/graphql";
-import { Variantformat } from "../../graphql/generated/saf/graphql";
+import { Datotype, Variantformat } from "../../graphql/generated/saf/graphql";
 
 export const mockJournalposter: JournalpostQuery["journalpost"][] = [
   {
     journalpostId: "22222222222222",
     tittel: "2. MASKERT_FELT",
-    datoOpprettet: "2018-01-02T12:00:00",
+    relevanteDatoer: null,
     dokumenter: [
       {
         dokumentInfoId: "669305578",
@@ -30,7 +30,7 @@ export const mockJournalposter: JournalpostQuery["journalpost"][] = [
   {
     journalpostId: "33333333333333",
     tittel: "Søknad om dagpenger (ikke permittert)",
-    datoOpprettet: "2018-01-02T12:00:00",
+    relevanteDatoer: [{ dato: "2018-01-01T10:00:00", datotype: Datotype.DatoRegistrert }],
     dokumenter: [
       {
         dokumentInfoId: "624863374",
@@ -117,7 +117,7 @@ export const mockJournalposter: JournalpostQuery["journalpost"][] = [
   {
     journalpostId: "44444444444444",
     tittel: "Søknad om dagpenger (ikke permittert)",
-    datoOpprettet: "2018-01-03T12:00:00",
+    relevanteDatoer: null,
     dokumenter: [
       {
         dokumentInfoId: "624863374",
@@ -194,7 +194,7 @@ export const mockJournalposter: JournalpostQuery["journalpost"][] = [
   {
     journalpostId: "55555555555555",
     tittel: "Ettersendelse til seknad om dagpenger ved arbeidsledighet (ikke permittert)",
-    datoOpprettet: "2018-01-03T12:00:00",
+    relevanteDatoer: null,
     dokumenter: [
       {
         dokumentInfoId: "624863374",
@@ -227,7 +227,7 @@ export const mockJournalposter: JournalpostQuery["journalpost"][] = [
   {
     journalpostId: "66666666666666",
     tittel: "Ettersendelse til seknad om dagpenger ved arbeidsledighet (ikke permittert)",
-    datoOpprettet: "2018-01-03T12:00:00",
+    relevanteDatoer: null,
     dokumenter: [
       {
         dokumentInfoId: "624863374",

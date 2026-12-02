@@ -14,6 +14,13 @@ const config: CodegenConfig = {
       schema: "graphql/saf.graphql",
       documents: ["app/models/saf.server.ts"],
       plugins: [],
+      config: {
+        enumType: "native",
+        scalars: {
+          Date: "string",
+          DateTime: "string",
+        },
+      },
     },
   },
 };

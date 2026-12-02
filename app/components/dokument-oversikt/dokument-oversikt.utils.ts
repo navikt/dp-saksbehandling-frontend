@@ -1,7 +1,13 @@
+import { Datotype } from "@/graphql/generated/saf/graphql";
 import { JournalpostResponse } from "~/api/journalpost";
 import { isDefined } from "~/utils/type-guards";
 
 export type Journalpost = Exclude<JournalpostResponse, { variant: string }>;
+
+export function hentDatoRegistrert(journalpost: Journalpost) {
+  return journalpost?.relevanteDatoer?.find((dato) => dato?.datotype === Datotype.DatoRegistrert)
+    ?.dato;
+}
 
 export function hentDokumenterMedTilgang(journalpost: Journalpost) {
   return journalpost?.dokumenter

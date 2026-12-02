@@ -115,7 +115,10 @@ const journalpostQuery = graphql(`
     journalpost(journalpostId: $journalpostId) {
       journalpostId
       tittel
-      datoOpprettet
+      relevanteDatoer {
+        dato
+        datotype
+      }
       dokumenter {
         dokumentInfoId
         tittel
