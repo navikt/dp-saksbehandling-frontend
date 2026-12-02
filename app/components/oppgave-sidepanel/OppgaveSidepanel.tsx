@@ -25,29 +25,33 @@ import EndretOpplysninger from "~/components/endret-opplysninger/EndretOpplysnin
 import { OppgaveHistorikk } from "~/components/oppgave-historikk/OppgaveHistorikk";
 import { OppgaveKontroll } from "~/components/oppgave-kontroll/OppgaveKontroll";
 import { OppgaveOversiktVisArvedeOpplysninger } from "~/components/oppgave-oversikt/OppgaveOversiktVisArvedeOpplysninger";
-import { useBehandling } from "~/hooks/useBehandling";
 import { useOppgave } from "~/hooks/useOppgave";
+import { useOptionalBehandling } from "~/hooks/useOptionalBehandling";
 import { getEnv } from "~/utils/env.utils";
 
 import { FagsystemLenker } from "../fagsystem-lenker/FagsystemLenker";
 import { OppgaveOversikt } from "../oppgave-oversikt/OppgaveOversikt";
 
-export function BehandlingSidepanel() {
-  const { behandling } = useBehandling();
+export function OppgaveSidepanel() {
   const { oppgave, underKontroll } = useOppgave();
+  const { behandling } = useOptionalBehandling();
   const {
     data: vurderinger,
     isPending,
     error,
-  } = useVurderingerQuery(behandling.behandlingId, behandling.sistEndret);
-  const [sidepanelTab, setSidepanelTab] = useState("avklaringer");
+  } = useVurderingerQuery(behandling?.behandlingId, behandling?.sistEndret);
+  const [sidepanelTab, setSidepanelTab] = useState(
+    behandling ? "avklaringer" : "oppgaveinformasjon",
+  );
+  const aktivSidepanelTab =
+    !behandling && sidepanelTab === "avklaringer" ? "oppgaveinformasjon" : sidepanelTab;
 
   return (
     <VStack as="aside" aria-label="Sidepanel" gap="space-16" className="min-w-0">
-      <OppgaveOversiktVisArvedeOpplysninger />
+      {behandling && <OppgaveOversiktVisArvedeOpplysninger />}
 
       <Tabs
-        value={sidepanelTab}
+        value={aktivSidepanelTab}
         size="medium"
         fill
         className="card min-w-0"
@@ -66,13 +70,15 @@ export function BehandlingSidepanel() {
               icon={<NewspaperIcon aria-hidden />}
             />
           </Tooltip>
-          <Tooltip content="Avklaringer">
-            <Tabs.Tab
-              value="avklaringer"
-              aria-label="Avklaringer"
-              icon={<TasklistIcon aria-hidden />}
-            />
-          </Tooltip>
+          {behandling && (
+            <Tooltip content="Avklaringer">
+              <Tabs.Tab
+                value="avklaringer"
+                aria-label="Avklaringer"
+                icon={<TasklistIcon aria-hidden />}
+              />
+            </Tooltip>
+          )}
           <Tooltip content="Dokumenter">
             <Tabs.Tab
               value="dokumenter"
@@ -98,17 +104,19 @@ export function BehandlingSidepanel() {
         </Tabs.Panel>
         <Tabs.Panel value="avklaringer" lazy={false}>
           <Box padding="space-16">
-            <VStack gap="space-16">
-              <Avklaringer avklaringer={behandling.avklaringer} />
-              {isPending && <Loader size="large" title="Henter vurderinger" />}
-              {error && (
-                <Alert variant="error">
-                  <Heading size="small">Kunne ikke hente vurderinger</Heading>
-                  <p>{error.message}</p>
-                </Alert>
-              )}
-              {vurderinger && <EndretOpplysninger vurderinger={vurderinger} />}
-            </VStack>
+            {behandling && (
+              <VStack gap="space-16">
+                <Avklaringer avklaringer={behandling.avklaringer} />
+                {isPending && <Loader size="large" title="Henter vurderinger" />}
+                {error && (
+                  <Alert variant="error">
+                    <Heading size="small">Kunne ikke hente vurderinger</Heading>
+                    <p>{error.message}</p>
+                  </Alert>
+                )}
+                {vurderinger && <EndretOpplysninger vurderinger={vurderinger} />}
+              </VStack>
+            )}
           </Box>
         </Tabs.Panel>
         <Tabs.Panel value="dokumenter">

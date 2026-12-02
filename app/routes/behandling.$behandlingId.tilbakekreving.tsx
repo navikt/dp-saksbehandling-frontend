@@ -1,12 +1,12 @@
 import { ExternalLinkIcon } from "@navikt/aksel-icons";
-import { BodyShort, Heading, HStack, VStack } from "@navikt/ds-react";
+import { BodyShort, HStack, VStack } from "@navikt/ds-react";
 import { useState } from "react";
 import { useActionData, useLoaderData, useRouteError } from "react-router";
 
 import { ErrorMessageComponent } from "~/components/error-boundary/RootErrorBoundaryView";
 import { LoadingLink } from "~/components/loading-link/LoadingLink";
 import { NoteButton, NoteModal } from "~/components/note-button/NoteButton";
-import { OppgaveOversikt } from "~/components/oppgave-oversikt/OppgaveOversikt";
+import { OppgaveSidepanel } from "~/components/oppgave-sidepanel/OppgaveSidepanel";
 import { BeslutterNotatProvider } from "~/context/beslutter-notat-context";
 import { useHandleAlertMessages } from "~/hooks/useHandleAlertMessages";
 import { useOppgave } from "~/hooks/useOppgave";
@@ -54,12 +54,8 @@ export default function Tilbakekreving() {
             Åpne behandling (åpnes i ny fane) <ExternalLinkIcon aria-hidden />
           </LoadingLink>
         </VStack>
-        <div className="card flex w-80 flex-col p-4">
-          <div className="flex items-center gap-2 pb-2">
-            <Heading size={"small"}>Oppgaveinformasjon</Heading>
-          </div>
-
-          <OppgaveOversikt />
+        <div className="w-80 shrink-0">
+          <OppgaveSidepanel />
         </div>
       </BeslutterNotatProvider>
     </HStack>

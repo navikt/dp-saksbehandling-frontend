@@ -1,7 +1,7 @@
 import { ActionFunctionArgs, type LoaderFunctionArgs, Outlet, useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import { BehandlingSidepanel } from "~/components/behandling-sidepanel/BehandlingSidepanel";
+import { OppgaveSidepanel } from "~/components/oppgave-sidepanel/OppgaveSidepanel";
 import { BehandlingProvider } from "~/context/behandling-context";
 import { BeslutterNotatProvider } from "~/context/beslutter-notat-context";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
@@ -33,7 +33,7 @@ export default function BehandlingLayout() {
           <div className="">
             <Outlet />
           </div>
-          <BehandlingSidepanel />
+          <OppgaveSidepanel />
         </div>
       </BehandlingProvider>
     </BeslutterNotatProvider>

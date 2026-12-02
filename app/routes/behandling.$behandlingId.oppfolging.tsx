@@ -27,9 +27,9 @@ export default function OppfolgingRoute() {
   useHandleAlertMessages(isAlert(actionData) ? actionData : undefined);
 
   return (
-    <HGrid columns="350px 1fr" gap="space-16">
-      <OppfolgingInfo oppfolging={oppfolging} />
+    <HGrid columns="1fr 350px" gap="space-16">
       <OppfolgingInnhold oppfolging={oppfolging} />
+      <OppfolgingInfo oppfolging={oppfolging} />
     </HGrid>
   );
 }

@@ -10,7 +10,7 @@ import KlageOppgaveMeny from "~/components/klage/klage-oppgave-meny/KlageOppgave
 import { KlageUtfall } from "~/components/klage/klage-utfall/KlageUtfall";
 import { MeldingOmVedtakKlage } from "~/components/melding-om-vedtak-klage/MeldingOmVedtakKlage";
 import { NoteButton, NoteModal } from "~/components/note-button/NoteButton";
-import { OppgaveOversikt } from "~/components/oppgave-oversikt/OppgaveOversikt";
+import { OppgaveSidepanel } from "~/components/oppgave-sidepanel/OppgaveSidepanel";
 import { BeslutterNotatProvider } from "~/context/beslutter-notat-context";
 import { MeldingOmVedtakProvider } from "~/context/melding-om-vedtak-context";
 import { useHandleAlertMessages } from "~/hooks/useHandleAlertMessages";
@@ -128,11 +128,8 @@ export default function Klage() {
             </Tabs.Panel>
           </Tabs>
         </main>
-        <div className={"card flex w-80 flex-col p-4"}>
-          <div className="flex items-center gap-2 pb-2">
-            <Heading size={"small"}>Oppgaveinformasjon</Heading>
-          </div>
-          <OppgaveOversikt klageinstansUtfall={klage.klageinstansBehandling?.utfall} />
+        <div className="w-80 shrink-0">
+          <OppgaveSidepanel />
         </div>
       </BeslutterNotatProvider>
     </div>
