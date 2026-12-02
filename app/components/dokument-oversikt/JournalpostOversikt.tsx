@@ -3,7 +3,10 @@ import { BodyShort, Detail, Link, List } from "@navikt/ds-react";
 import { Fragment } from "react";
 
 import { JournalpostResponse } from "~/api/journalpost";
-import { hentDokumenterMedTilgang } from "~/components/dokument-oversikt/dokument-oversikt.utils";
+import {
+  hentDatoRegistrert,
+  hentDokumenterMedTilgang,
+} from "~/components/dokument-oversikt/dokument-oversikt.utils";
 import { HttpProblemAlert } from "~/components/http-problem-alert/HttpProblemAlert";
 import { formaterTilNorskDato } from "~/utils/dato.utils";
 import { isAlert } from "~/utils/type-guards";
@@ -21,6 +24,7 @@ export function JournalpostOversikt({ journalposterResponse }: IProps) {
         }
 
         const dokumenterMedTilgang = hentDokumenterMedTilgang(journalpost);
+        const datoRegistrert = hentDatoRegistrert(journalpost);
 
         if (!dokumenterMedTilgang || dokumenterMedTilgang.length === 0) {
           return (
@@ -65,9 +69,9 @@ export function JournalpostOversikt({ journalposterResponse }: IProps) {
                 )}
             </List>
 
-            {journalpost?.datoOpprettet && (
+            {datoRegistrert && (
               <Detail textColor={"subtle"} className={"pt-2"}>
-                Mottatt: {formaterTilNorskDato(journalpost.datoOpprettet, true)}
+                Mottatt: {formaterTilNorskDato(datoRegistrert, true)}
               </Detail>
             )}
           </div>

@@ -7,7 +7,10 @@ import { Variantformat } from "@/graphql/generated/saf/graphql";
 import { useJournalposterQuery } from "~/api/journalpost-hooks";
 import { AsyncErrorMelding } from "~/components/async-error-melding/AsyncErrorMelding";
 import { CenteredLoader } from "~/components/centered-loader/CenteredLoader";
-import { hentDokumenterMedTilgang } from "~/components/dokument-oversikt/dokument-oversikt.utils";
+import {
+  hentDatoRegistrert,
+  hentDokumenterMedTilgang,
+} from "~/components/dokument-oversikt/dokument-oversikt.utils";
 import { HttpProblemAlert } from "~/components/http-problem-alert/HttpProblemAlert";
 import { IValgtDokument } from "~/components/innsending/pdf-viewer/PdfViewer";
 import { useOppgave } from "~/hooks/useOppgave";
@@ -64,6 +67,7 @@ export function InnsendingDokumentOversikt({ valgtDokument, setValgtDokument }: 
           }
 
           const dokumenterMedTilgang = hentDokumenterMedTilgang(journalpost);
+          const datoRegistrert = hentDatoRegistrert(journalpost);
 
           if (!dokumenterMedTilgang || dokumenterMedTilgang.length === 0) {
             return (
@@ -120,9 +124,9 @@ export function InnsendingDokumentOversikt({ valgtDokument, setValgtDokument }: 
                   )}
               </List>
 
-              {journalpost?.datoOpprettet && (
+              {datoRegistrert && (
                 <Detail textColor={"subtle"} className={"pt-2"}>
-                  Mottatt: {formaterTilNorskDato(journalpost.datoOpprettet, true)}
+                  Mottatt: {formaterTilNorskDato(datoRegistrert, true)}
                 </Detail>
               )}
             </div>
