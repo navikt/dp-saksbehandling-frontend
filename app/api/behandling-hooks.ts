@@ -13,8 +13,11 @@ export function vurderingerQueryOptions(behandlingId: string, sistEndret: string
   });
 }
 
-export function useVurderingerQuery(behandlingId: string, sistEndret: string) {
-  return useQuery(vurderingerQueryOptions(behandlingId, sistEndret));
+export function useVurderingerQuery(behandlingId?: string, sistEndret?: string) {
+  return useQuery({
+    ...vurderingerQueryOptions(behandlingId ?? "", sistEndret ?? ""),
+    enabled: Boolean(behandlingId),
+  });
 }
 
 export function useOpprettBehandlingMutation() {
