@@ -6,7 +6,6 @@ import {
   hentIkonForOpplysningPeriode,
 } from "~/components/vilkår-tidslinje/vilkår-tidslinje-rader";
 import { useBehandling } from "~/hooks/useBehandling";
-import { useTypeSafeParams } from "~/hooks/useTypeSafeParams";
 import { formaterTilNorskDato } from "~/utils/dato.utils";
 import { formaterOpplysningVerdi } from "~/utils/opplysning.utils";
 
@@ -14,7 +13,6 @@ import { LoadingLink } from "../loading-link/LoadingLink";
 
 export function LopendeRettTidslinje() {
   const { behandling } = useBehandling();
-  const { oppgaveId } = useTypeSafeParams();
   const opplysning = behandling.opplysninger.find(
     (opplysning) => opplysning.opplysningTypeId === "01990a09-0eab-7957-b88f-14484a50e194",
   );
@@ -44,7 +42,7 @@ export function LopendeRettTidslinje() {
             label={
               <LoadingLink
                 tittelPåHover={opplysning.navn}
-                to={`/oppgave/${oppgaveId}/dagpenger-rett/${behandling.behandlingId}/regelsett/MjA5OTE0NTUwMg==/opplysning/${opplysning.opplysningTypeId}`}
+                to={`/behandling/${behandling.behandlingId}/dagpenger-rett/regelsett/MjA5OTE0NTUwMg==/opplysning/${opplysning.opplysningTypeId}`}
               >
                 {opplysning.navn}
               </LoadingLink>

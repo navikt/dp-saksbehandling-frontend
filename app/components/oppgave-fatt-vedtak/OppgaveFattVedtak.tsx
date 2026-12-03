@@ -7,7 +7,6 @@ import { useLocation } from "react-router";
 import { useBehandling } from "~/hooks/useBehandling";
 import { useMeldingOmVedtak } from "~/hooks/useMeldingOmVedtak";
 import { useOppgave } from "~/hooks/useOppgave";
-import { useTypeSafeParams } from "~/hooks/useTypeSafeParams";
 import { isAlert } from "~/utils/type-guards";
 import { hentValideringForFattVedtak } from "~/utils/validering.util";
 
@@ -15,7 +14,6 @@ import { components } from "../../../openapi/behandling-typer";
 
 export function OppgaveFattVedtak() {
   const { pathname } = useLocation();
-  const { oppgaveId } = useTypeSafeParams();
   const { behandling, sistePrøvingsdato } = useBehandling();
   const { meldingOmVedtak } = useMeldingOmVedtak();
   const { oppgave } = useOppgave();
@@ -31,7 +29,7 @@ export function OppgaveFattVedtak() {
     onSubmitFailure: () => modalRef.current?.close(),
     defaultValues: {
       _action: "fatt-vedtak",
-      oppgaveId: oppgaveId,
+      oppgaveId: oppgave.oppgaveId,
     },
   });
 

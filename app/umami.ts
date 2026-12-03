@@ -26,6 +26,10 @@ export function umamiBeforeSend(type: string, payload: { url?: string }) {
         continue;
       }
 
+      if (segmenter[i] === "dagpenger-rett" && segmenter[i - 2] === "behandling") {
+        continue;
+      }
+
       segmenter[i + 1] = ":id";
     }
     payload.url = segmenter.join("/");

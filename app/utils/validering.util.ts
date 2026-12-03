@@ -223,6 +223,7 @@ export function hentValideringSettOppgavePåVent() {
   return z.object({
     _action: z.literal("sett-oppgave-på-vent"),
     oppgaveId: z.string().min(1, "Det mangler oppgaveId i skjema"),
+    behandlingId: z.string().min(1, "Det mangler behandlingId i skjema"),
     aktivtOppgaveSok: z.string().optional(),
     beholdOppgave: z.preprocess(
       (val) => val === true || val === "true" || val === "on",
@@ -248,6 +249,7 @@ export function hentValideringAvbrytOppgave() {
   return z.object({
     _action: z.literal("avbryt-oppgave"),
     oppgaveId: z.string().min(1, "Det mangler oppgaveId i skjema"),
+    behandlingId: z.string().min(1, "Det mangler behandlingId i skjema"),
     årsak: z.enum(gyldigeAarsaker, { message: "Du må velge en årsak" }),
   });
 }

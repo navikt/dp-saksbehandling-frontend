@@ -31,6 +31,7 @@ export function OppgaveValgSettPåVent({ oppgave, buttonSize, buttonVariant }: I
     defaultValues: {
       _action: "sett-oppgave-på-vent",
       oppgaveId: oppgave.oppgaveId,
+      behandlingId: oppgave.behandlingId,
       aktivtOppgaveSok: aktivtOppgaveSok,
       beholdOppgave: false as boolean,
       utsettTilDato: undefined as unknown as string | undefined,

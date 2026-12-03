@@ -1,12 +1,6 @@
 import { ArrowLeftIcon } from "@navikt/aksel-icons";
 import { Heading } from "@navikt/ds-react";
-import {
-  ActionFunctionArgs,
-  type LoaderFunctionArgs,
-  useActionData,
-  useLoaderData,
-  useRouteError,
-} from "react-router";
+import { useActionData, useLoaderData, useRouteError } from "react-router";
 
 import { Barnevisning } from "~/components/barn/Barnevisning";
 import { ErrorMessageComponent } from "~/components/error-boundary/RootErrorBoundaryView";
@@ -19,18 +13,20 @@ import { handleActions } from "~/server-side-actions/handle-actions";
 import { formaterTilNorskDato } from "~/utils/dato.utils";
 import { isAlert, isBarneliste } from "~/utils/type-guards";
 
-export async function action({ request, params }: ActionFunctionArgs) {
+import type { Route } from "./+types/behandling.$behandlingId.dagpenger-rett.regelsett.$regelsettId.opplysning.$opplysningId.barneliste.$periodeId";
+
+export async function action({ request, params }: Route.ActionArgs) {
   return await handleActions(request, params);
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const orkestratorLandliste = await hentOrkestratorLandListe(request);
 
   return { orkestratorLandliste };
 }
 
 export default function VisBarn() {
-  const { oppgaveId, behandlingId, periodeId, regelsettId } = useTypeSafeParams();
+  const { behandlingId, periodeId, regelsettId } = useTypeSafeParams();
   const { behandling } = useBehandling();
   const barnOpplysning = behandling.opplysninger.find(
     (opplysning) => opplysning.opplysningTypeId === "0194881f-9428-74d5-b160-f63a4c61a23b",
@@ -51,7 +47,7 @@ export default function VisBarn() {
     <>
       <main className="main">
         <LoadingLink
-          to={`/oppgave/${oppgaveId}/dagpenger-rett/${behandlingId}/regelsett/${regelsettId}/opplysning/${barnOpplysning?.opplysningTypeId}`}
+          to={`/behandling/${behandlingId}/dagpenger-rett/regelsett/${regelsettId}/opplysning/${barnOpplysning?.opplysningTypeId}`}
           className={"flex items-center gap-1 pb-2"}
         >
           <ArrowLeftIcon />

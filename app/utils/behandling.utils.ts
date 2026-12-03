@@ -17,17 +17,15 @@ export function alleRegelsett(
 }
 
 export function hentOpplysningUrl({
-  oppgaveId,
   behandlingId,
   regelsett,
   opplysningTypeId,
 }: {
-  oppgaveId: string;
   behandlingId: string;
   regelsett?: Pick<components["schemas"]["Regelsett"], "id" | "type">;
   opplysningTypeId?: string;
 }) {
-  const baseUrl = `/oppgave/${oppgaveId}/dagpenger-rett/${behandlingId}`;
+  const baseUrl = `/behandling/${behandlingId}/dagpenger-rett`;
 
   if (
     !regelsett ||

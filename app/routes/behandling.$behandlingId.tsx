@@ -16,11 +16,12 @@ import type { Route } from "./+types/behandling.$behandlingId";
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const oppgave = await hentOppgaveForBehandlingId(request, params.behandlingId);
+
   const rapporteringPersonIdPromise = hentRapporteringPersonId(request, oppgave.person.ident);
   const personOppgaver = await hentPersonOppgaver(request, oppgave.person.ident);
   const antallOppgaver = filtrerOppgaverTilBehandling(personOppgaver).length;
   const meldingOmVedtakPromise =
-    oppgave.behandlingType === "KLAGE"
+    oppgave.behandlingType === "KLAGE" || oppgave.behandlingType === "RETT_TIL_DAGPENGER"
       ? hentMeldingOmVedtakHtml(request, oppgave.oppgaveId)
       : undefined;
 

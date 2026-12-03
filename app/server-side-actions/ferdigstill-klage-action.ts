@@ -1,4 +1,4 @@
-import { ActionFunctionArgs, redirect } from "react-router";
+import { redirect } from "react-router";
 import invariant from "tiny-invariant";
 
 import { IAlert } from "~/context/alert-context";
@@ -6,11 +6,7 @@ import { ferdigstillKlage } from "~/models/saksbehandling.server";
 import { commitSession, getSession } from "~/sessions";
 import { getErrorAlert } from "~/utils/error-response.utils";
 
-export async function ferdigstillKlageAction(
-  request: Request,
-  params: ActionFunctionArgs["params"],
-  formData: FormData,
-) {
+export async function ferdigstillKlageAction(request: Request, formData: FormData) {
   const behandlingId = formData.get("behandlingId") as string;
   invariant(behandlingId, "behandlingId er påkrevd");
 
@@ -28,7 +24,7 @@ export async function ferdigstillKlageAction(
   const session = await getSession(request.headers.get("Cookie"));
   session.flash("alert", successAlert);
 
-  return redirect(`/oppgave/${params.oppgaveId}/fullfort-oppgave`, {
+  return redirect(`/behandling/${behandlingId}/fullfort-oppgave`, {
     headers: {
       "Set-Cookie": await commitSession(session),
     },

@@ -16,7 +16,7 @@ import { MeldingOmVedtakProvider } from "~/context/melding-om-vedtak-context";
 import { useHandleAlertMessages } from "~/hooks/useHandleAlertMessages";
 import { useOppgave } from "~/hooks/useOppgave";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
-import { hentKlage, hentOppgaveForBehandlingId } from "~/models/saksbehandling.server";
+import { hentKlage } from "~/models/saksbehandling.server";
 import { handleActions } from "~/server-side-actions/handle-actions";
 import { erMedholdEllerDelvisMedhold } from "~/utils/klage.utils";
 import { isAlert } from "~/utils/type-guards";
@@ -30,9 +30,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 }
 
 export async function action({ request, params }: Route.ActionArgs) {
-  const oppgave = await hentOppgaveForBehandlingId(request, params.behandlingId);
-
-  return await handleActions(request, { ...params, oppgaveId: oppgave.oppgaveId });
+  return await handleActions(request, params);
 }
 
 export default function Klage() {

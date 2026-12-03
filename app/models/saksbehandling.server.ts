@@ -1,7 +1,5 @@
 import createClient from "openapi-fetch";
-import { redirect } from "react-router";
 
-import { commitSession, getSession } from "~/sessions";
 import { getSaksbehandlingOboToken } from "~/utils/auth.utils.server";
 import { getEnv } from "~/utils/env.utils";
 import { getErrorAlert, handleError } from "~/utils/error-response.utils";
@@ -470,29 +468,6 @@ export async function hentOppgaveIdForBehandling(request: Request, behandlingId:
       path: { behandlingId },
     },
   });
-}
-
-export async function hentOppgaveIdForBehandlingId(request: Request, behandlingId: string) {
-  const { data, error, response } = await hentOppgaveIdForBehandling(request, behandlingId);
-
-  if (error) {
-    const alert = getErrorAlert(error, response);
-
-    const session = await getSession(request.headers.get("Cookie"));
-    session.flash("alert", alert);
-
-    return redirect(`/`, {
-      headers: {
-        "Set-Cookie": await commitSession(session),
-      },
-    });
-  }
-
-  if (data) {
-    return redirect(`/oppgave/${data.oppgaveId}/dagpenger-rett/${behandlingId}/vilkar`);
-  }
-
-  handleError(error, response, "Uhåndtert feil i hentOppgaveIdForBehandlingId()");
 }
 
 export async function hentMeldingOmVedtakHtml(request: Request, oppgaveId: string) {

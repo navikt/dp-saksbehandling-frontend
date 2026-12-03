@@ -32,7 +32,7 @@ export async function fattVedtakAction(
   };
 
   session.flash("alert", successAlert);
-  return redirect(`/oppgave/${params.oppgaveId}/fullfort-oppgave`, {
+  return redirect(`/behandling/${params.behandlingId}/fullfort-oppgave`, {
     headers: {
       "Set-Cookie": await commitSession(session),
     },

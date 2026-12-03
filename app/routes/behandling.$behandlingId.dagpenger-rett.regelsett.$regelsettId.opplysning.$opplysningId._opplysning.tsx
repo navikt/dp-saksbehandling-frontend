@@ -1,6 +1,6 @@
 import { ArrowLeftIcon } from "@navikt/aksel-icons";
 import { Alert, Heading } from "@navikt/ds-react";
-import { ActionFunctionArgs, useActionData, useRouteError } from "react-router";
+import { useActionData, useRouteError } from "react-router";
 
 import { EndreBeregningsregelModal } from "~/components/endre-beregningsregel/EndreBeregningsregelModal";
 import { ErrorMessageComponent } from "~/components/error-boundary/RootErrorBoundaryView";
@@ -17,17 +17,20 @@ import { BEREGNINGSREGEL_OPPLYSNINGER } from "~/utils/beregningsregel.utils";
 import { isAlert } from "~/utils/type-guards";
 
 import { components } from "../../openapi/behandling-typer";
+import type { Route } from "./+types/behandling.$behandlingId.dagpenger-rett.regelsett.$regelsettId.opplysning.$opplysningId._opplysning";
 
-export async function action({ request, params }: ActionFunctionArgs) {
+export async function action({ request, params }: Route.ActionArgs) {
   return await handleActions(request, params);
 }
 
 const TAP_AV_ARBEIDSINNTEKT = "MTEzODE3NjI5";
 
 export default function Opplysning() {
-  const { oppgaveId, regelsettId, opplysningId } = useTypeSafeParams();
+  const { regelsettId, opplysningId } = useTypeSafeParams();
   const { behandling, sistePrøvingsdato } = useBehandling();
-  const { rapporteringPersonIdPromise } = useTypedRouteLoaderData("routes/oppgave.$oppgaveId");
+  const { rapporteringPersonIdPromise } = useTypedRouteLoaderData(
+    "routes/behandling.$behandlingId",
+  );
 
   const actionData = useActionData<typeof action>();
   useHandleAlertMessages(isAlert(actionData) ? actionData : undefined);
@@ -73,7 +76,7 @@ export default function Opplysning() {
     <>
       <main>
         <LoadingLink
-          to={`/oppgave/${oppgaveId}/dagpenger-rett/${behandling.behandlingId}/${tilbakeKnappTilstand.path}`}
+          to={`/behandling/${behandling.behandlingId}/dagpenger-rett/${tilbakeKnappTilstand.path}`}
           className={"flex items-center gap-1 pb-2"}
         >
           <ArrowLeftIcon />
@@ -90,7 +93,7 @@ export default function Opplysning() {
                   regelsettId === "NDk3MjQwMDY0" ? rapporteringPersonIdPromise : undefined
                 }
                 medLenkeTilOpplysning={true}
-                opplysningGrunnUrl={`/oppgave/${oppgaveId}/dagpenger-rett/${behandling.behandlingId}/regelsett/${regelsett.id}/opplysning`}
+                opplysningGrunnUrl={`/behandling/${behandling.behandlingId}/dagpenger-rett/regelsett/${regelsett.id}/opplysning`}
                 pins={sistePrøvingsdato && [{ label: "Prøvingsdato", date: sistePrøvingsdato }]}
                 visAllePerioder
               />

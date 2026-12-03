@@ -37,7 +37,7 @@ export async function opprettBarnelistePeriodeAction(
 
   if (data) {
     return redirect(
-      `/oppgave/${params.oppgaveId}/dagpenger-rett/${params.behandlingId}/regelsett/${params.regelsettId}/opplysning/${params.opplysningId}`,
+      `/behandling/${behandlingId}/dagpenger-rett/regelsett/${params.regelsettId}/opplysning/${params.opplysningId}`,
     );
   }
 

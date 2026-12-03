@@ -75,9 +75,9 @@ describe("umamiBeforeSend", () => {
   });
 
   test("håndterer fullfort-oppgave", () => {
-    const payload = { url: "/oppgave/a1b2c3d4-e5f6-7890-abcd-ef1234567890/fullfort-oppgave" };
+    const payload = { url: "/behandling/a1b2c3d4-e5f6-7890-abcd-ef1234567890/fullfort-oppgave" };
     umamiBeforeSend("event", payload);
-    expect(payload.url).toBe("/oppgave/:id/fullfort-oppgave");
+    expect(payload.url).toBe("/behandling/:id/fullfort-oppgave");
   });
 
   test("håndterer innsending", () => {

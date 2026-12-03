@@ -3,7 +3,7 @@ import { FieldArray, FormProvider, useForm } from "@rvf/react-router";
 import { useLoaderData } from "react-router";
 
 import { components } from "@/openapi/behandling-typer";
-import { loader } from "~/routes/oppgave.$oppgaveId.dagpenger-rett.$behandlingId._person.regelsett.$regelsettId.opplysning.$opplysningId.barneliste.ny";
+import type { loader } from "~/routes/behandling.$behandlingId.dagpenger-rett.regelsett.$regelsettId.opplysning.$opplysningId.barneliste.ny";
 import {
   formaterTilBackendDato,
   maxGyldigTilOgMedDato,
