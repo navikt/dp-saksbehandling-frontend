@@ -1,8 +1,8 @@
 import {
   ClockDashedIcon,
   ExternalLinkIcon,
-  FileTextIcon,
-  NewspaperIcon,
+  InformationSquareIcon,
+  PaperclipIcon,
   TasklistIcon,
 } from "@navikt/aksel-icons";
 import {
@@ -67,7 +67,7 @@ export function OppgaveSidepanel() {
             <Tabs.Tab
               value="oppgaveinformasjon"
               aria-label="Oppgaveinformasjon"
-              icon={<NewspaperIcon aria-hidden />}
+              icon={<InformationSquareIcon aria-hidden />}
             />
           </Tooltip>
           {behandling && (
@@ -83,7 +83,7 @@ export function OppgaveSidepanel() {
             <Tabs.Tab
               value="dokumenter"
               aria-label="Dokumenter"
-              icon={<FileTextIcon aria-hidden />}
+              icon={<PaperclipIcon aria-hidden />}
             />
           </Tooltip>
           <Tooltip content="Historikk">
