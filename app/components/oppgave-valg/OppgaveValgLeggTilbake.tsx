@@ -45,11 +45,7 @@ export function OppgaveValgLeggTilbake({ oppgave, buttonSize, buttonVariant, ico
         {
           onSuccess: () => {
             // If returning the task being viewed, redirect to the list
-            if (
-              (params.oppgaveId === oppgave.oppgaveId ||
-                params.behandlingId === oppgave.behandlingId) &&
-              aktivtOppgaveSok
-            ) {
+            if (params.behandlingId === oppgave.behandlingId && aktivtOppgaveSok) {
               navigate(oppgavelisteUrl);
             }
             // Close modal

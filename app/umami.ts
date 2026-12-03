@@ -5,16 +5,7 @@ declare global {
 }
 
 export function umamiBeforeSend(type: string, payload: { url?: string }) {
-  const fjernIdEtterSegment = new Set([
-    "oppgave",
-    "behandling",
-    "dagpenger-rett",
-    "person",
-    "innsending",
-    "tilbakekreving",
-    "oppfolging",
-    "barneliste",
-  ]);
+  const fjernIdEtterSegment = new Set(["behandling", "person", "barneliste"]);
   if (payload.url) {
     const segmenter = payload.url.split("/");
     for (let i = 0; i < segmenter.length - 1; i++) {

@@ -1,9 +1,7 @@
-import { type LoaderFunctionArgs } from "react-router";
-import invariant from "tiny-invariant";
+import { redirect } from "react-router";
 
-import { hentOppgaveIdForBehandlingId } from "~/models/saksbehandling.server";
+import type { Route } from "./+types/dagpenger-rett.$behandlingId";
 
-export async function loader({ params, request }: LoaderFunctionArgs) {
-  invariant(params.behandlingId, "params.behandlingId er påkrevd");
-  return await hentOppgaveIdForBehandlingId(request, params.behandlingId);
+export function loader({ params }: Route.LoaderArgs) {
+  return redirect(`/behandling/${params.behandlingId}/dagpenger-rett/vilkar`);
 }

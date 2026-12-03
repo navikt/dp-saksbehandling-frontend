@@ -45,7 +45,7 @@ export function Avklaring({ avklaring, lukket }: IProps) {
   const prøvingsdato =
     prøvingsdatoOpplysningPeriode &&
     konverterOpplysningVerdiTilSkjemaVerdi(prøvingsdatoOpplysningPeriode.verdi);
-  const { oppgaveId, behandlingId } = useTypeSafeParams();
+  const { behandlingId } = useTypeSafeParams();
   const [åpenAvklaring, setÅpenAvklaring] = useState<boolean>(
     underKontroll && !!avklaring?.begrunnelse,
   );
@@ -76,7 +76,6 @@ export function Avklaring({ avklaring, lukket }: IProps) {
       regelsett?.type === "Vilkår" ? synligeOpplysninger.at(-1) : synligeOpplysninger[0];
 
     return hentOpplysningUrl({
-      oppgaveId,
       behandlingId,
       regelsett,
       opplysningTypeId: opplysning?.opplysningTypeId,

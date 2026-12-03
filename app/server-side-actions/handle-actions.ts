@@ -93,13 +93,13 @@ export async function handleActions(request: Request, params: ActionFunctionArgs
       return await lagreGodkjentBrevIGosysAction(request, formData);
 
     case "ferdigstill-klage":
-      return await ferdigstillKlageAction(request, params, formData);
+      return await ferdigstillKlageAction(request, formData);
 
     case "ferdigstill-behandling-klage":
       return await ferdigstillBehandlingKlageAction(request, formData);
 
     case "avbryt-klage":
-      return await avbrytKlageAction(request, params, formData);
+      return await avbrytKlageAction(request, formData);
 
     case "opprett-klage":
       return await opprettKlageAction(request, formData);

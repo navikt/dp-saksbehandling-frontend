@@ -46,7 +46,7 @@ export function useOppgaveHandlinger({ oppgaveId, behandlingId }: Oppgave) {
   const avbrytModalRef = useRef<HTMLDialogElement>(null);
 
   function navigerTilOppgaveliste() {
-    if (params.oppgaveId === oppgaveId && aktivtOppgaveSok) {
+    if (params.behandlingId === behandlingId && aktivtOppgaveSok) {
       return navigate(oppgavelisteUrl);
     }
   }
@@ -78,6 +78,7 @@ export function useOppgaveHandlinger({ oppgaveId, behandlingId }: Oppgave) {
     defaultValues: {
       _action: "avbryt-oppgave",
       oppgaveId,
+      behandlingId,
       årsak: "" as components["schemas"]["AvbrytOppgaveAarsak"],
     },
   });

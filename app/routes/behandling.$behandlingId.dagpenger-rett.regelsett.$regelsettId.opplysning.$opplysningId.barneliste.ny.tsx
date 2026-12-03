@@ -1,11 +1,6 @@
 import { ArrowLeftIcon } from "@navikt/aksel-icons";
 import { Heading } from "@navikt/ds-react";
-import {
-  ActionFunctionArgs,
-  type LoaderFunctionArgs,
-  useActionData,
-  useRouteError,
-} from "react-router";
+import { useActionData, useRouteError } from "react-router";
 
 import BarnelisteSkjema from "~/components/barn/BarnelisteSkjema";
 import { ErrorMessageComponent } from "~/components/error-boundary/RootErrorBoundaryView";
@@ -19,17 +14,19 @@ import { handleActions } from "~/server-side-actions/handle-actions";
 import { alleRegelsett } from "~/utils/behandling.utils";
 import { isAlert, isBarneliste } from "~/utils/type-guards";
 
-export async function action({ request, params }: ActionFunctionArgs) {
+import type { Route } from "./+types/behandling.$behandlingId.dagpenger-rett.regelsett.$regelsettId.opplysning.$opplysningId.barneliste.ny";
+
+export async function action({ request, params }: Route.ActionArgs) {
   return await handleActions(request, params);
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const orkestratorLandliste = await hentOrkestratorLandListe(request);
   return { orkestratorLandliste };
 }
 
 export default function LeggTilBarn() {
-  const { oppgaveId, behandlingId, regelsettId } = useTypeSafeParams();
+  const { behandlingId, regelsettId } = useTypeSafeParams();
   const { behandling, sistePrøvingsdato } = useBehandling();
 
   const actionData = useActionData<typeof action>();
@@ -39,7 +36,7 @@ export default function LeggTilBarn() {
   const barnOpplysning = behandling.opplysninger.find(
     (opplysning) => opplysning.opplysningTypeId === "0194881f-9428-74d5-b160-f63a4c61a23b",
   );
-  const opplysningUrl = `/oppgave/${oppgaveId}/dagpenger-rett/${behandlingId}/regelsett/${regelsettId}/opplysning/${barnOpplysning?.opplysningTypeId}`;
+  const opplysningUrl = `/behandling/${behandlingId}/dagpenger-rett/regelsett/${regelsettId}/opplysning/${barnOpplysning?.opplysningTypeId}`;
   const sisteBarneperiode = barnOpplysning?.perioder.at(-1);
   const sisteBarneperiodeVerdi =
     sisteBarneperiode && isBarneliste(sisteBarneperiode.verdi)

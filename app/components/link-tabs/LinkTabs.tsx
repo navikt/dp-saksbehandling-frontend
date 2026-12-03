@@ -10,7 +10,6 @@ import { Tabs } from "@navikt/ds-react";
 import { Link as RouterLink, useLocation } from "react-router";
 
 import { useBehandling } from "~/hooks/useBehandling";
-import { useTypeSafeParams } from "~/hooks/useTypeSafeParams";
 import { skalViseRegelsett } from "~/utils/behandling.utils";
 import { isDefined } from "~/utils/type-guards";
 
@@ -18,14 +17,13 @@ import styles from "./LinkTabs.module.css";
 
 export function LinkTabs() {
   const location = useLocation();
-  const { oppgaveId } = useTypeSafeParams();
   const { behandling, visArvedeOpplysninger } = useBehandling();
 
   return (
     <nav className="min-w-0 flex-1">
       <Tabs value={location.pathname} size="small">
         <Tabs.List>
-          {getTabs(oppgaveId, behandling, visArvedeOpplysninger).map((tab) => (
+          {getTabs(behandling, visArvedeOpplysninger).map((tab) => (
             <Tabs.Tab
               as={RouterLink}
               to={`${tab.url}`}
@@ -48,11 +46,10 @@ export function LinkTabs() {
 }
 
 function getTabs(
-  oppgaveId: string,
   behandling: ReturnType<typeof useBehandling>["behandling"],
   visArvedeOpplysninger: boolean,
 ) {
-  const baseUrl = `/oppgave/${oppgaveId}/dagpenger-rett/${behandling.behandlingId}`;
+  const baseUrl = `/behandling/${behandling.behandlingId}/dagpenger-rett`;
 
   const meldekortRegelsett = behandling.fastsettelser.find(
     (fastsettelse) => fastsettelse.id === "NDk3MjQwMDY0",

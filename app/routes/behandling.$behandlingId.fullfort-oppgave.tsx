@@ -9,7 +9,6 @@ import {
   useNavigation,
   useRouteError,
 } from "react-router";
-import invariant from "tiny-invariant";
 
 import { AktivOppgaveSøk } from "~/components/aktivt-oppgave-søk-tags/AktivtOppgaveSøkTags";
 import { ErrorMessageComponent } from "~/components/error-boundary/RootErrorBoundaryView";
@@ -29,8 +28,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
   return await handleActions(request, params);
 }
 
-export async function loader({ params, request }: LoaderFunctionArgs) {
-  invariant(params.oppgaveId, "params.oppgaveId er påkrevd");
+export async function loader({ request }: LoaderFunctionArgs) {
   const session = await getSession(request.headers.get("Cookie"));
   const alert = session.get("alert");
 

@@ -7,7 +7,6 @@ import { TidslinjeNavigering } from "~/components/tidslinje-navigering/Tidslinje
 import { useBehandling } from "~/hooks/useBehandling";
 import { useHandleAlertMessages } from "~/hooks/useHandleAlertMessages";
 import { useTidslinjeNavigeringState } from "~/hooks/useTidslinjeNavigeringState";
-import { useTypeSafeParams } from "~/hooks/useTypeSafeParams";
 import { handleActions } from "~/server-side-actions/handle-actions";
 import { isAlert } from "~/utils/type-guards";
 
@@ -19,7 +18,6 @@ export default function Meldekortberegning() {
   const actionData = useActionData<typeof action>();
   useHandleAlertMessages(isAlert(actionData) ? actionData : undefined);
   const { behandling } = useBehandling();
-  const { oppgaveId } = useTypeSafeParams();
 
   const meldekortRegelsett = behandling.fastsettelser.find(
     (fastsettelse) => fastsettelse.id === "NDk3MjQwMDY0",
@@ -67,7 +65,7 @@ export default function Meldekortberegning() {
         opplysninger={opplysninger}
         visAllePerioder={true}
         medLenkeTilOpplysning={true}
-        opplysningGrunnUrl={`/oppgave/${oppgaveId}/dagpenger-rett/${behandling.behandlingId}/regelsett/${meldekortRegelsett.id}/opplysning`}
+        opplysningGrunnUrl={`/behandling/${behandling.behandlingId}/dagpenger-rett/regelsett/${meldekortRegelsett.id}/opplysning`}
       />
     </>
   );

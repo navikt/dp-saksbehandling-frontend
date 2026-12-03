@@ -5,13 +5,11 @@ import { useLocation } from "react-router";
 
 import { useMeldingOmVedtak } from "~/hooks/useMeldingOmVedtak";
 import { useOppgave } from "~/hooks/useOppgave";
-import { useTypeSafeParams } from "~/hooks/useTypeSafeParams";
 import { isAlert } from "~/utils/type-guards";
 import { hentValideringForSendTilKontroll } from "~/utils/validering.util";
 
 export function OppgaveSendTilKontroll() {
   const { pathname } = useLocation();
-  const { oppgaveId } = useTypeSafeParams();
   const { meldingOmVedtak } = useMeldingOmVedtak();
   const { oppgave } = useOppgave();
   const [visFeilmelding, setVisFeilmelding] = useState(false);
@@ -25,7 +23,7 @@ export function OppgaveSendTilKontroll() {
     onSubmitSuccess: () => modalRef.current?.close(),
     defaultValues: {
       _action: "send-til-kontroll",
-      oppgaveId: oppgaveId,
+      oppgaveId: oppgave.oppgaveId,
       årsak: "TOTRINNSKONTROLL",
     },
   });

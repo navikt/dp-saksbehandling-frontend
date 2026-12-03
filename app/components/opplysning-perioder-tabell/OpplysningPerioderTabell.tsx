@@ -26,7 +26,7 @@ export function OpplysningPerioderTabell({ opplysning, regelsettId: valgtRegelse
   const navigate = useNavigate();
   const { behandlingId, regelsettId: regelsettIdFraRoute } = useParams();
   const regelsettId = valgtRegelsettId ?? regelsettIdFraRoute;
-  const { readonly, oppgave } = useOppgave();
+  const { readonly } = useOppgave();
   const [periodeIdUnderRedigering, setPeriodeIdUnderRedigering] = useState<string>();
   const slettPeriodeForm = useForm({
     method: "post",
@@ -138,7 +138,7 @@ export function OpplysningPerioderTabell({ opplysning, regelsettId: valgtRegelse
                 {isBarneliste(periode.verdi) && (
                   <Table.DataCell colSpan={2}>
                     <LoadingLink
-                      to={`/oppgave/${oppgave.oppgaveId}/dagpenger-rett/${behandlingId}/regelsett/${regelsettId}/opplysning/${opplysning.opplysningTypeId}/barneliste/${periode.id}`}
+                      to={`/behandling/${behandlingId}/dagpenger-rett/regelsett/${regelsettId}/opplysning/${opplysning.opplysningTypeId}/barneliste/${periode.id}`}
                     >
                       Se barneliste
                     </LoadingLink>
@@ -171,7 +171,7 @@ export function OpplysningPerioderTabell({ opplysning, regelsettId: valgtRegelse
             onClick={() =>
               isBarneopplysning
                 ? navigate(
-                    `/oppgave/${oppgave.oppgaveId}/dagpenger-rett/${behandlingId}/regelsett/${regelsettId}/opplysning/${opplysning.opplysningTypeId}/barneliste/ny`,
+                    `/behandling/${behandlingId}/dagpenger-rett/regelsett/${regelsettId}/opplysning/${opplysning.opplysningTypeId}/barneliste/ny`,
                   )
                 : setPeriodeIdUnderRedigering(NY_PERIODE_ID)
             }

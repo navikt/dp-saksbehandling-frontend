@@ -14,7 +14,7 @@ export async function avbrytOppgaveAction(request: Request, formData: FormData) 
     return validationError(validertSkjema.error);
   }
 
-  const { oppgaveId, årsak } = validertSkjema.data;
+  const { oppgaveId, behandlingId, årsak } = validertSkjema.data;
   const { error, response } = await avbrytOppgave(request, oppgaveId, årsak);
 
   if (error) {
@@ -29,7 +29,7 @@ export async function avbrytOppgaveAction(request: Request, formData: FormData) 
   const session = await getSession(request.headers.get("Cookie"));
   session.flash("alert", successAlert);
 
-  return redirect(`/oppgave/${oppgaveId}/fullfort-oppgave`, {
+  return redirect(`/behandling/${behandlingId}/fullfort-oppgave`, {
     headers: {
       "Set-Cookie": await commitSession(session),
     },

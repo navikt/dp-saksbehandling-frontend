@@ -1,5 +1,5 @@
 import { parseFormData, validationError } from "@rvf/react-router";
-import { ActionFunctionArgs, redirect } from "react-router";
+import { redirect } from "react-router";
 
 import { IAlert } from "~/context/alert-context";
 import { avbrytKlage } from "~/models/saksbehandling.server";
@@ -7,11 +7,7 @@ import { commitSession, getSession } from "~/sessions";
 import { getErrorAlert } from "~/utils/error-response.utils";
 import { hentValideringAvbrytKlage } from "~/utils/validering.util";
 
-export async function avbrytKlageAction(
-  request: Request,
-  params: ActionFunctionArgs["params"],
-  formData: FormData,
-) {
+export async function avbrytKlageAction(request: Request, formData: FormData) {
   const validertSkjema = await parseFormData(formData, hentValideringAvbrytKlage());
 
   if (validertSkjema.error) {
@@ -33,7 +29,7 @@ export async function avbrytKlageAction(
   const session = await getSession(request.headers.get("Cookie"));
   session.flash("alert", successAlert);
 
-  return redirect(`/oppgave/${params.oppgaveId}/fullfort-oppgave`, {
+  return redirect(`/behandling/${behandlingId}/fullfort-oppgave`, {
     headers: {
       "Set-Cookie": await commitSession(session),
     },

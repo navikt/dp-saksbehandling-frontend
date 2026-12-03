@@ -15,7 +15,8 @@ export async function settOppgavePåVentAction(request: Request, formData: FormD
     return validationError(validertSkjema.error);
   }
 
-  const { oppgaveId, utsettTilDato, beholdOppgave, paaVentAarsak } = validertSkjema.data;
+  const { oppgaveId, behandlingId, utsettTilDato, beholdOppgave, paaVentAarsak } =
+    validertSkjema.data;
 
   const { error, response } = await utsettOppgave(
     request,
@@ -37,7 +38,7 @@ export async function settOppgavePåVentAction(request: Request, formData: FormD
   const session = await getSession(request.headers.get("Cookie"));
   session.flash("alert", successAlert);
 
-  return redirect(`/oppgave/${oppgaveId}/fullfort-oppgave`, {
+  return redirect(`/behandling/${behandlingId}/fullfort-oppgave`, {
     headers: {
       "Set-Cookie": await commitSession(session),
     },

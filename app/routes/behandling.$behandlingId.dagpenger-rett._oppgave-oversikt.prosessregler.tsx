@@ -6,7 +6,6 @@ import { OpplysningPerioderTabell } from "~/components/opplysning-perioder-tabel
 import { OpplysningerTidslinje } from "~/components/opplysninger-tidslinje/OpplysningerTidslinje";
 import { useBehandling } from "~/hooks/useBehandling";
 import { useHandleAlertMessages } from "~/hooks/useHandleAlertMessages";
-import { useTypeSafeParams } from "~/hooks/useTypeSafeParams";
 import { handleActions } from "~/server-side-actions/handle-actions";
 import { isAlert } from "~/utils/type-guards";
 
@@ -16,7 +15,6 @@ export async function action({ request, params }: ActionFunctionArgs) {
 
 export default function Prosessregler() {
   const { behandling } = useBehandling();
-  const { oppgaveId } = useTypeSafeParams();
   const [searchParams] = useSearchParams();
   const valgtOpplysningId = searchParams.get("opplysning");
   const actionData = useActionData<typeof action>();
@@ -50,7 +48,7 @@ export default function Prosessregler() {
               regelsettHjemmel={regelsett.hjemmel.tittel}
               opplysninger={opplysninger}
               medLenkeTilOpplysning={true}
-              opplysningGrunnUrl={`/oppgave/${oppgaveId}/dagpenger-rett/${behandling.behandlingId}/regelsett/${regelsett.id}/opplysning`}
+              opplysningGrunnUrl={`/behandling/${behandling.behandlingId}/dagpenger-rett/regelsett/${regelsett.id}/opplysning`}
               opplysningUrlBuilder={(opplysningTypeId) => {
                 const params = new URLSearchParams(searchParams);
                 params.set("opplysning", opplysningTypeId);

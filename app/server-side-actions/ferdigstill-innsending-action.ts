@@ -52,7 +52,7 @@ export async function ferdigstillInnsendingAction(request: Request, formData: Fo
   const session = await getSession(request.headers.get("Cookie"));
   session.flash("alert", successAlert);
 
-  return redirect(`/oppgave/${data.oppgaveId}/fullfort-oppgave`, {
+  return redirect(`/behandling/${data.behandlingId}/fullfort-oppgave`, {
     headers: {
       "Set-Cookie": await commitSession(session),
     },
