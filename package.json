@@ -49,7 +49,7 @@
     "@opentelemetry/auto-instrumentations-node": "0.81.2",
     "@opentelemetry/sdk-node": "0.223.0",
     "@opentelemetry/sdk-trace-node": "2.12.0",
-    "@portabletext/block-tools": "6.0.8",
+    "@portabletext/block-tools": "6.0.9",
     "@portabletext/editor": "8.2.17",
     "@portabletext/keyboard-shortcuts": "3.0.2",
     "@portabletext/plugin-list-index": "^2.0.28",
