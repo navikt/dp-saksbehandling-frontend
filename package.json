@@ -92,7 +92,7 @@
     "@graphql-codegen/client-preset": "7.0.1",
     "@graphql-codegen/typescript": "7.0.1",
     "@parcel/watcher": "2.6.0",
-    "@portabletext/types": "4.0.2",
+    "@portabletext/types": "4.0.3",
     "@react-router/dev": "8.3.0",
     "@react-router/fs-routes": "8.3.0",
     "@tailwindcss/vite": "4.3.5",
