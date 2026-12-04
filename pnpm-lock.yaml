@@ -224,8 +224,8 @@ importers:
         specifier: 8.2.15
         version: 8.2.15(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/keyboard-shortcuts':
-        specifier: 3.0.1
-        version: 3.0.1
+        specifier: 3.0.2
+        version: 3.0.2
       '@portabletext/plugin-list-index':
         specifier: ^2.0.28
         version: 2.0.28(@portabletext/editor@8.2.15(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
@@ -2331,8 +2331,8 @@ packages:
     resolution: {integrity: sha512-SOiJjn0aYEIdo8sQ8YAPPAw1ErfaT3JOq4wDfeDEnHbeiEOGExt41KTTUNuMza6swShAcuITvneCaxfDVtAdiQ==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/keyboard-shortcuts@3.0.1':
-    resolution: {integrity: sha512-d7GxT5JyX449OOII1Xf+pGn3tGNbnEHXCD7CTesi7SN9EqW5ILgBLoKp7yUcqsmcfnWJASx1B/uq54BXkW1s9w==}
+  '@portabletext/keyboard-shortcuts@3.0.2':
+    resolution: {integrity: sha512-S9E7wirl7zl/7vvMgl4lyufhUOh+4U1XJb1S6tnGhGInsrTBIxvW4tHym1TjMrCYaLd+4flT+KDMOd6ulNCU6w==}
     engines: {node: '>=22.12'}
 
   '@portabletext/patches@3.0.6':
@@ -8515,7 +8515,7 @@ snapshots:
   '@portabletext/editor@8.2.15(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@portabletext/html': 2.0.3
-      '@portabletext/keyboard-shortcuts': 3.0.1
+      '@portabletext/keyboard-shortcuts': 3.0.2
       '@portabletext/patches': 3.0.6
       '@portabletext/repair': 1.0.4
       '@portabletext/schema': 3.1.1
@@ -8534,7 +8534,7 @@ snapshots:
       '@portabletext/schema': 3.1.1
       '@vercel/stega': 1.1.0
 
-  '@portabletext/keyboard-shortcuts@3.0.1': {}
+  '@portabletext/keyboard-shortcuts@3.0.2': {}
 
   '@portabletext/patches@3.0.6':
     dependencies:
@@ -8574,7 +8574,7 @@ snapshots:
   '@portabletext/toolbar@9.0.29(@portabletext/editor@8.2.15(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@portabletext/editor': 8.2.15(@types/react@19.3.3)(react@19.3.1)
-      '@portabletext/keyboard-shortcuts': 3.0.1
+      '@portabletext/keyboard-shortcuts': 3.0.2
       '@xstate/react': 6.1.0(@types/react@19.3.3)(react@19.3.1)(xstate@5.32.6)
       react: 19.3.1
       xstate: 5.32.6
