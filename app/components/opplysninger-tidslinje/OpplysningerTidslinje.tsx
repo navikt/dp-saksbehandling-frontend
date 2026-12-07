@@ -22,6 +22,7 @@ import { isTekstVerdi } from "~/utils/type-guards";
 import { OpplysningerTittel } from "../opplysninger-tittel/OpplysningerTittel";
 
 interface TimelinePin {
+  id: string;
   date: Date;
   label: string;
 }
@@ -110,7 +111,7 @@ export function OpplysningerTidslinje(props: IProps) {
       >
         {props.pins &&
           props.pins.map((pin) => (
-            <Timeline.Pin key={pin.label} date={pin.date}>
+            <Timeline.Pin key={pin.id} date={pin.date}>
               <BodyShort weight={"semibold"}>{pin.label}</BodyShort>
               <BodyShort>{formaterTilNorskDato(pin.date)}</BodyShort>
             </Timeline.Pin>

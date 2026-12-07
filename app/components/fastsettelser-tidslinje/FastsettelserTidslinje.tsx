@@ -23,10 +23,10 @@ export function FastsettelserTidslinje() {
   const pins = prøvingsdatoOpplysning?.perioder
     .map((periode) => {
       if (periode.verdi.datatype === "dato") {
-        return { date: new Date(periode.verdi.verdi), label: "Prøvingsdato" };
+        return { id: periode.id, date: new Date(periode.verdi.verdi), label: "Prøvingsdato" };
       }
     })
-    .filter((pin): pin is { date: Date; label: string } => pin !== undefined);
+    .filter((pin): pin is { id: string; date: Date; label: string } => pin !== undefined);
 
   const fastsettelserSomSkalVises = behandling.fastsettelser.filter((fastsettelse) =>
     skalViseRegelsett(fastsettelse, behandling.opplysninger, visArvedeOpplysninger),
