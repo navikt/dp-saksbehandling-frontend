@@ -9,6 +9,8 @@ import { handleActions } from "~/server-side-actions/handle-actions";
 
 import type { Route } from "./+types/behandling.$behandlingId.dagpenger-rett";
 
+export { shouldRevalidateBehandling as shouldRevalidate } from "~/utils/should-revalidate-behandling";
+
 export async function action({ request, params }: Route.ActionArgs) {
   return await handleActions(request, params);
 }
