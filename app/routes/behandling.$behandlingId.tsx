@@ -14,6 +14,8 @@ import { filtrerOppgaverTilBehandling } from "~/utils/oppgave.utils";
 
 import type { Route } from "./+types/behandling.$behandlingId";
 
+export { shouldRevalidateBehandling as shouldRevalidate } from "~/utils/should-revalidate-behandling";
+
 export async function loader({ params, request }: Route.LoaderArgs) {
   const oppgave = await hentOppgaveForBehandlingId(request, params.behandlingId);
 
