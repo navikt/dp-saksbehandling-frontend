@@ -435,7 +435,7 @@ export interface components {
             /** Format: date-time */
             innsendtTidspunkt?: string;
             registrertArbeidssoker?: boolean;
-            "\u00E5rsakBrukerHarIkkeSvartOmArbeidss\u00F8kerstatus"?: components["schemas"]["ArsakBrukerHarIkkeSvartOmArbeidssokerstatusDto"];
+            sporsmalOmRegistrertArbeidssoker?: components["schemas"]["SporsmalOmRegistrertArbeidssoker"];
             /** Format: date */
             meldedato?: string;
         };
@@ -456,6 +456,7 @@ export interface components {
             /** Format: date-time */
             innsendtTidspunkt?: string;
             registrertArbeidssoker: boolean;
+            sporsmalOmRegistrertArbeidssoker?: components["schemas"]["SporsmalOmRegistrertArbeidssoker"];
             /** Format: date */
             meldedato?: string;
         };
@@ -571,6 +572,10 @@ export interface components {
         };
         /** @enum {string} */
         ArsakBrukerHarIkkeSvartOmArbeidssokerstatusDto: "KORRIGERT_MELDEKORT" | "ETTERREGISTRERT_MELDEKORT" | "DAGPENGER_HAR_IKKE_ANSVAR_FOR_SPØRSMÅL_OM_ARBEIDSSØKERSTATUS" | "ARBEIDSSØKERPERIODEN_ER_I_FORTID" | "UKJENT_ÅRSAK_MELDEKORTET_ER_MIGRERT_FRA_ARENA";
+        SporsmalOmRegistrertArbeidssoker: {
+            svarFraBruker?: boolean;
+            arsakBrukerHarIkkeSvart?: components["schemas"]["ArsakBrukerHarIkkeSvartOmArbeidssokerstatusDto"];
+        };
     };
     responses: never;
     parameters: never;

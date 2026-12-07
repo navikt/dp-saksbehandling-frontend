@@ -123,6 +123,9 @@ export async function handleActions(request: Request, params: ActionFunctionArgs
     case "flytt-behandling-til-ny-sak":
       return await flyttBehandlingTilNySakAction(request, formData);
 
+    case "flytt-klage-til-annen-sak":
+      return await flyttBehandlingTilNySakAction(request, formData);
+
     default:
       logger.warn(`Ukjent action: ${actionToRun}`);
       if (getEnv("IS_LOCALHOST") === "true") {

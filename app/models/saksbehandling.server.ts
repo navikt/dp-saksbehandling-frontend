@@ -571,3 +571,14 @@ export async function flyttBehandlingTilNySak(
     },
   });
 }
+
+export async function flyttKlageTilAnnenSak(request: Request, behandlingId: string, sakId: string) {
+  const onBehalfOfToken = await getSaksbehandlingOboToken(request);
+  return await saksbehandlerClient.PUT("/klage/{behandlingId}/flytt-til-annen-sak", {
+    headers: getHeaders(onBehalfOfToken),
+    body: { sakId },
+    params: {
+      path: { behandlingId },
+    },
+  });
+}

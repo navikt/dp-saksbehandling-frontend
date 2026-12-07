@@ -429,6 +429,15 @@ export const mockDpSaksbehandling = [
     },
   ),
 
+  http.put(`/klage/{behandlingId}/flytt-til-annen-sak`, async ({ response }) => {
+    await delay(delayMs);
+
+    if (apiError) {
+      return response("default").json(defaultError, { status: 500 });
+    }
+
+    return response(204).empty();
+  }),
   // Hent person med fnr i body
   http.post(`/person/personId`, async ({ response }) => {
     await delay(delayMs);
