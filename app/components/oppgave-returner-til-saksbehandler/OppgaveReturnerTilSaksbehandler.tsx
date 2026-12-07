@@ -1,4 +1,4 @@
-import { Button, Detail, Modal, Radio, RadioGroup, Textarea } from "@navikt/ds-react";
+import { Button, Detail, Modal, Select, Textarea } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
 import { type ChangeEvent, useEffect, useRef } from "react";
 import { useFetcher, useLocation } from "react-router";
@@ -100,19 +100,20 @@ export function OppgaveReturnerTilSaksbehandler() {
             error={returnerTilSaksbehandlerForm.field("notat").error()}
           />
 
-          <RadioGroup
+          <Select
             className={"mt-2"}
             {...returnerTilSaksbehandlerForm.getInputProps("årsak")}
             size="small"
             error={returnerTilSaksbehandlerForm.field("årsak").error()}
-            legend="Velg årsak"
+            label="Velg årsak"
           >
+            <option value="">Velg årsak</option>
             {oppgave.lovligeEndringer.returnerTilSaksbehandlingAarsaker.map((årsak) => (
-              <Radio key={årsak} value={årsak}>
+              <option key={årsak} value={årsak}>
                 {hentTekstForReturnerTilSaksbehandlerÅrsak(årsak)}
-              </Radio>
+              </option>
             ))}
-          </RadioGroup>
+          </Select>
 
           {notat.sistEndretTidspunkt && (
             <Detail textColor="subtle">
