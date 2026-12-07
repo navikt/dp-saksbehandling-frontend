@@ -227,8 +227,8 @@ importers:
         specifier: 3.0.2
         version: 3.0.2
       '@portabletext/plugin-list-index':
-        specifier: ^2.0.28
-        version: 2.0.28(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
+        specifier: ^2.0.30
+        version: 2.0.30(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
       '@portabletext/react':
         specifier: 8.0.2
         version: 8.0.2(react@19.3.1)
@@ -2304,11 +2304,11 @@ packages:
     resolution: {integrity: sha512-Qlp/605kEv6RUiSrDHz0kCyzwOKqzM9QMa68ZR4d1zZ1TCRI82y1Xu3n1g8wupqpNCC0GvVp7+OlzvVZCnGXAw==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/plugin-list-index@2.0.28':
-    resolution: {integrity: sha512-I5eSEVlFxeAYT8GQ2IkmoKYjTvU9+/AGvcHtjSvxl+EG4b1B1GFb088rHRZEaB7WQ4wH5RsmBdwmY26jM346lQ==}
+  '@portabletext/plugin-list-index@2.0.30':
+    resolution: {integrity: sha512-qpZXXpIzNt0E8lQ7G4tee0xdwx4gE9JWeozbfcjYAb/gqBt/ST5PG6sVu68HWkSytTDXXOZALip+ZZAIIQvgSQ==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@portabletext/editor': ^8.2.15
+      '@portabletext/editor': ^8.2.17
       react: ^19.2
 
   '@portabletext/react@8.0.2':
@@ -8474,7 +8474,7 @@ snapshots:
     dependencies:
       '@sanity/diff-match-patch': 3.2.1
 
-  '@portabletext/plugin-list-index@2.0.28(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
+  '@portabletext/plugin-list-index@2.0.30(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@portabletext/editor': 8.2.17(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
