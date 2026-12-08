@@ -591,21 +591,23 @@ function hentBarneperiodeFelter() {
         z.iso.date({ message: "Du må velge en gyldig til og med dato" }).optional(),
       ),
       begrunnelse: z.string().min(1, { message: "Du må skrive en begrunnelse" }),
-      barn: z.array(
-        z.object({
-          kilde: z
-            .enum(["Register", "Søknad", "Saksbehandler"], { message: "Du må velge en kilde" })
-            .optional(),
-          fornavnOgMellomnavn: z.string().min(1, { message: "Du må skrive fornavn" }),
-          etternavn: z.string().min(1, { message: "Du må skrive etternavn" }),
-          fødselsdato: z.string().min(1, { message: "Du må skrive fødselsdato" }),
-          ident: z.string().optional(),
-          oppholdsland: z.string().min(1, { message: "Du må velge et land" }),
-          forsørgeransvar: z.stringbool({ message: "Du må velge et svar" }),
-          kvalifiserer: z.stringbool({ message: "Du må velge et svar" }),
-          begrunnelse: z.string().optional(),
-        }),
-      ),
+      barn: z
+        .array(
+          z.object({
+            kilde: z
+              .enum(["Register", "Søknad", "Saksbehandler"], { message: "Du må velge en kilde" })
+              .optional(),
+            fornavnOgMellomnavn: z.string().min(1, { message: "Du må skrive fornavn" }),
+            etternavn: z.string().min(1, { message: "Du må skrive etternavn" }),
+            fødselsdato: z.string().min(1, { message: "Du må skrive fødselsdato" }),
+            ident: z.string().optional(),
+            oppholdsland: z.string().min(1, { message: "Du må velge et land" }),
+            forsørgeransvar: z.stringbool({ message: "Du må velge et svar" }),
+            kvalifiserer: z.stringbool({ message: "Du må velge et svar" }),
+            begrunnelse: z.string().optional(),
+          }),
+        )
+        .default([]),
     })
     .refine(
       ({ gyldigFraOgMed, gyldigTilOgMed }) => !gyldigTilOgMed || gyldigTilOgMed >= gyldigFraOgMed,

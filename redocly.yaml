@@ -9,11 +9,6 @@ apis:
     x-openapi-ts:
       output: ./openapi/saksbehandling-typer.ts
 
-  soknad-orkestrator@v1:
-    root: https://navikt.github.io/dp-soknad-orkestrator/soknad-orkestrator-api.yaml
-    x-openapi-ts:
-      output: ./openapi/soknad-orkestrator-typer.ts
-
   dp-meldekort@v1:
     root: https://dp-meldekort.intern.dev.nav.no/openapi/api.yaml
     x-openapi-ts:

@@ -61,8 +61,6 @@ spec:
       value: "{{dp-aktivitetslogg-frontend_url}}"
     - name: SAF_URL
       value: "{{saf_url}}"
-    - name: DP_SOKNAD_ORKESTRATOR_URL
-      value: "{{dp-soknad-orkestrator_url}}"
     - name: ARBEID_INNTEKT_URL
       value: "{{arbeid_inntekt_url}}"
     - name: GOSYS_URL
@@ -126,7 +124,6 @@ spec:
       rules:
         - application: dp-saksbehandling
         - application: dp-behandling
-        - application: dp-soknad-orkestrator
         - application: dp-meldekort
 
   azure:

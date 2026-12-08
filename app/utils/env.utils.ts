@@ -8,7 +8,6 @@ declare global {
 interface IEnv {
   DP_BEHANDLING_URL: string;
   DP_SAKSBEHANDLING_URL: string;
-  DP_SOKNAD_ORKESTRATOR_URL: string;
   DP_MELDEKORT_URL: string;
   DP_MELDEKORT_AUDIENCE: string;
   DP_RAPPORTERING_SAKSBEHANDLING_FRONTEND_URL: string;

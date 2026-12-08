@@ -3,7 +3,6 @@ gcp_env: "dev"
 
 dp-behandling_url: "http://dp-behandling"
 dp-saksbehandling_url: "http://dp-saksbehandling"
-dp-soknad-orkestrator_url: "http://dp-soknad-orkestrator"
 dp-meldekort_url: "http://dp-meldekort"
 dp-meldekort_audience: "api://dev-gcp.teamdagpenger.dp-meldekort/.default"
 dp-rapportering-saksbehandling-frontend_url: "https://rapportering-dagpenger.ansatt.dev.nav.no"
