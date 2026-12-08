@@ -26,11 +26,21 @@ export function HeaderSaksbehandlerMeny({ saksbehandler }: IProps) {
             <Dropdown.Menu.List.Item>
               <Switch
                 checked={skjulSensitiveOpplysninger}
-                size={"small"}
+                size={"medium"}
                 onChange={(e) => setSkjulSensitiveOpplysninger(e.target.checked)}
               >
                 Skjul sensitive opplysninger (Best effort)
               </Switch>
+            </Dropdown.Menu.List.Item>
+
+            <Dropdown.Menu.List.Item>
+              <a
+                href={"/personvern"}
+                className={styles.personvern}
+                aria-label="Les mer om personvern"
+              >
+                Om personvern i dp-sak
+              </a>
             </Dropdown.Menu.List.Item>
 
             <Dropdown.Menu.List.Item>
