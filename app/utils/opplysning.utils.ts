@@ -6,8 +6,9 @@ import { isBarneliste, isRedigerbareOpplysninger } from "~/utils/type-guards";
 
 import { components } from "../../openapi/behandling-typer";
 import { logger } from "./logger.utils";
-export function formaterPeriodeMedUke(fom: string, tom: string) {
-  return `Uke ${getISOWeek(fom)} - ${getISOWeek(tom)} (${formaterTilNorskDato(fom)} - ${formaterTilNorskDato(tom)})`;
+export function formaterPeriodeMedUke(fom: string | Date, tom: string | Date, medDatoer = true) {
+  const uker = `Uke ${getISOWeek(fom)} - ${getISOWeek(tom)}`;
+  return medDatoer ? `${uker} (${formaterTilNorskDato(fom)} - ${formaterTilNorskDato(tom)})` : uker;
 }
 export function formaterOpplysningVerdi(
   opplysningsverdi: components["schemas"]["Opplysningsverdi"],
