@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ListeOppgaveMeny } from "~/components/liste-oppgave-meny/ListeOppgaveMeny";
 import { NoteButton } from "~/components/note-button/NoteButton";
 import {
+  formaterMeldeperiodeTag,
   renderOppgaveArsakTags,
   renderTags,
   tagsInCategory,
@@ -56,6 +57,14 @@ export function renderOppgaveKolonne(
       return (
         <Detail as={detailAs} className="flex items-center gap-2">
           {hentUtløstAvTekstForVisning(oppgave.utlostAv, true)}
+          {renderTags(
+            tagsInCategory(oppgave, "MELDEPERIODE").map((tag) => ({
+              ...tag,
+              visningsnavn: formaterMeldeperiodeTag(tag.visningsnavn),
+            })),
+            () => "neutral",
+            isLoading,
+          )}
           {renderTags(tagsInCategory(oppgave, "GJENOPPTAK"), () => "neutral", isLoading)}
         </Detail>
       );

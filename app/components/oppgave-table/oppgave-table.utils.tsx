@@ -1,12 +1,27 @@
 import { Detail, Skeleton, Tag } from "@navikt/ds-react";
 import type { AkselColor } from "@navikt/ds-react/types/theme";
+import { addDays, isValid, parseISO } from "date-fns";
 
+import { logger } from "~/utils/logger.utils";
+import { formaterPeriodeMedUke } from "~/utils/opplysning.utils";
 import { hentFargevariantForUdefinertEmneknagg } from "~/utils/tekst.utils";
 
 import type { components } from "../../../openapi/saksbehandling-typer";
 
 type Oppgave = components["schemas"]["OppgaveOversikt"];
 type Emneknagg = Oppgave["emneknagger"][number];
+
+export function formaterMeldeperiodeTag(visningsnavn: string) {
+  const dato = /^Meldeperiode\((\d{4}-\d{2}-\d{2})\)$/.exec(visningsnavn)?.[1];
+  const start = dato ? parseISO(dato) : undefined;
+
+  if (!start || !isValid(start)) {
+    logger.warn("Ugyldig meldeperiode, forventet Meldeperiode(yyyy-MM-dd).");
+    return visningsnavn;
+  }
+
+  return formaterPeriodeMedUke(start, addDays(start, 13), false);
+}
 
 export function renderTags(
   tags: Oppgave["emneknagger"],
