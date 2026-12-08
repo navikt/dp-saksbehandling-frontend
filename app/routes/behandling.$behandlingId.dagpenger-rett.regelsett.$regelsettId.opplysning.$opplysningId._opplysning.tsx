@@ -94,7 +94,11 @@ export default function Opplysning() {
                 }
                 medLenkeTilOpplysning={true}
                 opplysningGrunnUrl={`/behandling/${behandling.behandlingId}/dagpenger-rett/regelsett/${regelsett.id}/opplysning`}
-                pins={sistePrøvingsdato && [{ label: "Prøvingsdato", date: sistePrøvingsdato }]}
+                pins={
+                  sistePrøvingsdato && [
+                    { id: "provingsdato", label: "Prøvingsdato", date: sistePrøvingsdato },
+                  ]
+                }
                 visAllePerioder
               />
             </div>
@@ -113,7 +117,11 @@ export default function Opplysning() {
                 regelsettHjemmel={regelsett.hjemmel.tittel}
                 opplysningKilde={opplysning.formål}
                 opplysninger={[opplysning]}
-                pins={sistePrøvingsdato && [{ label: "Prøvingsdato", date: sistePrøvingsdato }]}
+                pins={
+                  sistePrøvingsdato && [
+                    { id: "provingsdato", label: "Prøvingsdato", date: sistePrøvingsdato },
+                  ]
+                }
                 visAllePerioder
               />
               <OpplysningPerioderTabell opplysning={opplysning} />

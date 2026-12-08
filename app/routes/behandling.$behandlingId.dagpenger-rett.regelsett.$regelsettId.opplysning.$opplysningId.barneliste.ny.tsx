@@ -62,7 +62,11 @@ export default function LeggTilBarn() {
               regelsettHjemmel={regelsett?.hjemmel.tittel}
               opplysningKilde={barnOpplysning.formål}
               opplysninger={[barnOpplysning]}
-              pins={sistePrøvingsdato && [{ label: "Prøvingsdato", date: sistePrøvingsdato }]}
+              pins={
+                sistePrøvingsdato && [
+                  { id: "provingsdato", label: "Prøvingsdato", date: sistePrøvingsdato },
+                ]
+              }
               visAllePerioder
             />
           </div>
