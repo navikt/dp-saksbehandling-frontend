@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import { useNavigate, useNavigation } from "react-router";
 
 import { useGlobalAlerts } from "~/hooks/useGlobalAlerts";
+import { hentBehandlingUrl } from "~/utils/oppgave.utils";
 
 import {
   fetchOppgaver,
@@ -44,8 +45,14 @@ export function useTildelOppgaveMutation() {
 
   const mutation = useMutation({
     mutationFn: tildelOppgaveFetch,
-    onSuccess: async (_result, payload) => {
-      await navigate(`/behandling/${payload.behandlingId}`);
+    onSuccess: async ({ data }, payload) => {
+      await navigate(
+        hentBehandlingUrl({
+          behandlingId: payload.behandlingId,
+          behandlingType: data.behandlingType,
+          tilstand: data.nyTilstand,
+        }),
+      );
       await queryClient.invalidateQueries({ queryKey: ["oppgaver"] });
     },
     onError: (error) => {

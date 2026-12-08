@@ -2,6 +2,22 @@ import { components } from "../../openapi/saksbehandling-typer";
 
 type UtlostAvType = components["schemas"]["UtlostAvType"];
 
+export function hentBehandlingUrl({
+  behandlingId,
+  behandlingType,
+  tilstand,
+}: Pick<components["schemas"]["Oppgave"], "behandlingId" | "behandlingType" | "tilstand">) {
+  const dagpengerFane = tilstand === "UNDER_KONTROLL" ? "vedtak" : "vilkar";
+
+  return {
+    KLAGE: `/behandling/${behandlingId}/klage`,
+    RETT_TIL_DAGPENGER: `/behandling/${behandlingId}/dagpenger-rett/${dagpengerFane}`,
+    INNSENDING: `/behandling/${behandlingId}/innsending`,
+    TILBAKEKREVING: `/behandling/${behandlingId}/tilbakekreving`,
+    OPPFØLGING: `/behandling/${behandlingId}/oppfolging`,
+  }[behandlingType];
+}
+
 export function filtrerOppgaverTilBehandling<
   T extends { tilstand: components["schemas"]["OppgaveOversikt"]["tilstand"] },
 >(oppgaver: readonly T[]): T[] {
