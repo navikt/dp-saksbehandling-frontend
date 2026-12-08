@@ -21,14 +21,16 @@ import { OppgaveValgHandling } from "~/components/oppgave-valg/OppgaveValgKnapp"
 import { IGyldigeOppgaveHandlinger } from "~/context/oppgave-context";
 import { useAktivOppgavelisteUrl } from "~/hooks/useAktivOppgaveliste";
 import { useAktivtOppgaveSok } from "~/hooks/useAktivtOppgaveSok";
+import { hentBehandlingUrl } from "~/utils/oppgave.utils";
 import { hentValideringAvbrytOppgave } from "~/utils/validering.util";
 
-interface Oppgave {
-  oppgaveId: string;
-  behandlingId: string;
-}
+type Oppgave = Pick<
+  components["schemas"]["Oppgave"],
+  "oppgaveId" | "behandlingId" | "behandlingType" | "tilstand"
+>;
 
-export function useOppgaveHandlinger({ oppgaveId, behandlingId }: Oppgave) {
+export function useOppgaveHandlinger(oppgave: Oppgave) {
+  const { oppgaveId, behandlingId } = oppgave;
   const params = useParams();
   const { pathname } = useLocation();
   const navigation = useNavigation();
@@ -89,7 +91,7 @@ export function useOppgaveHandlinger({ oppgaveId, behandlingId }: Oppgave) {
     leggerTilbakeOppgave ||
     avbrytForm.formState.isSubmitting ||
     navigation.state !== "idle";
-  const oppgaveUrl = `/behandling/${behandlingId}`;
+  const oppgaveUrl = hentBehandlingUrl(oppgave);
 
   function utforHandling(valg: IGyldigeOppgaveHandlinger, handling: () => Promise<unknown>) {
     if (handlingPågårRef.current || isPending) {
