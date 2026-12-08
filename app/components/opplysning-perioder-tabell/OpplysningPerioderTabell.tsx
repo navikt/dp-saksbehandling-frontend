@@ -91,14 +91,15 @@ export function OpplysningPerioderTabell({ opplysning, regelsettId: valgtRegelse
                 </Table.DataCell>
                 <Table.DataCell>{periode.opprinnelse}</Table.DataCell>
 
-                {!readonly && opplysning.redigerbar && !isBarneopplysning && (
+                {!readonly && opplysning.redigerbar && (
                   <>
                     <Table.DataCell>
                       {periode.opprinnelse !== "Arvet" && (
                         <Button
                           size={"xsmall"}
                           variant={"tertiary"}
-                          icon={<TrashIcon />}
+                          icon={<TrashIcon aria-hidden />}
+                          aria-label="Slett periode"
                           loading={slettPeriodeForm.formState.isSubmitting}
                           onClick={() => {
                             slettPeriodeForm.field("periodeId").setValue(periode.id);
@@ -110,16 +111,18 @@ export function OpplysningPerioderTabell({ opplysning, regelsettId: valgtRegelse
                       )}
                     </Table.DataCell>
 
-                    <Table.DataCell>
-                      <Button
-                        size={"xsmall"}
-                        variant={"tertiary"}
-                        icon={<PencilIcon />}
-                        data-umami-event="Rediger periode"
-                        data-umami-event-opplysning-type-id={opplysning.opplysningTypeId}
-                        onClick={() => setPeriodeIdUnderRedigering(periode.id)}
-                      />
-                    </Table.DataCell>
+                    {!isBarneopplysning && (
+                      <Table.DataCell>
+                        <Button
+                          size={"xsmall"}
+                          variant={"tertiary"}
+                          icon={<PencilIcon />}
+                          data-umami-event="Rediger periode"
+                          data-umami-event-opplysning-type-id={opplysning.opplysningTypeId}
+                          onClick={() => setPeriodeIdUnderRedigering(periode.id)}
+                        />
+                      </Table.DataCell>
+                    )}
                   </>
                 )}
 
@@ -136,20 +139,24 @@ export function OpplysningPerioderTabell({ opplysning, regelsettId: valgtRegelse
                 )}
 
                 {isBarneliste(periode.verdi) && (
-                  <Table.DataCell colSpan={2}>
+                  <Table.DataCell colSpan={!readonly && opplysning.redigerbar ? 1 : 2}>
                     <LoadingLink
                       to={`/behandling/${behandlingId}/dagpenger-rett/regelsett/${regelsettId}/opplysning/${opplysning.opplysningTypeId}/barneliste/${periode.id}`}
+                      asButtonVariant="tertiary"
+                      icon={<PencilIcon aria-hidden />}
                     >
-                      Se barneliste
+                      Rediger barneliste
                     </LoadingLink>
                   </Table.DataCell>
                 )}
 
-                {(readonly || !opplysning.redigerbar) && opplysning.datatype !== "inntekt" && (
-                  <Table.DataCell colSpan={2}>
-                    <PadlockLockedIcon aria-label={"Ikke redigerbar"} />
-                  </Table.DataCell>
-                )}
+                {(readonly || !opplysning.redigerbar) &&
+                  !isBarneopplysning &&
+                  opplysning.datatype !== "inntekt" && (
+                    <Table.DataCell colSpan={2}>
+                      <PadlockLockedIcon aria-label={"Ikke redigerbar"} />
+                    </Table.DataCell>
+                  )}
               </Table.Row>
             );
           })}

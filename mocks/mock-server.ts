@@ -7,7 +7,6 @@ import { mockAzure } from "./mock-azure";
 import { mockDpBehandling } from "./mock-dp-behandling";
 import { mockDpMeldekort } from "./mock-dp-meldekort";
 import { mockDpSaksbehandling } from "./mock-dp-saksbehandling";
-import { mockDpSoknadOrkestrator } from "./mock-dp-soknad-orkestrator";
 import { mockSaf } from "./mock-saf";
 import { mockSanity } from "./mock-sanity";
 
@@ -18,7 +17,6 @@ const mswHandlers = [
   ...mockDpSaksbehandling,
   ...mockPdl,
   ...mockSaf,
-  ...mockDpSoknadOrkestrator,
   ...mockDpMeldekort,
 ];
 

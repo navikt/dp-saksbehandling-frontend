@@ -30,15 +30,6 @@ export async function getBehandlingOboToken(request: Request) {
   return await getOnBehalfOfToken(request, audience);
 }
 
-export async function getSoknadOrkestratorOboToken(request: Request) {
-  if (process.env.IS_LOCALHOST === "true") {
-    return await getLocalToken("DP_SOKNAD_ORKESTRATOR_TOKEN");
-  }
-
-  const audience = `api://${process.env.NAIS_CLUSTER_NAME}.teamdagpenger.dp-soknad-orkestrator/.default`;
-  return await getOnBehalfOfToken(request, audience);
-}
-
 export async function getMicrosoftOboToken(request: Request) {
   if (process.env.IS_LOCALHOST === "true") {
     return await getLocalToken("MICROSOFT_TOKEN");

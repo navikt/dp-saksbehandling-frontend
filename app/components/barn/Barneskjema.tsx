@@ -11,8 +11,8 @@ import {
 import { useField, useFormContext } from "@rvf/react-router";
 import { parse, sub } from "date-fns";
 
-import { components as orkestratorComponents } from "@/openapi/soknad-orkestrator-typer";
 import { formaterTilBackendDato } from "~/utils/dato.utils";
+import { landliste } from "~/utils/land.utils";
 
 import { KildeTag } from "./KildeTag";
 
@@ -23,8 +23,8 @@ export interface SkjemaBarn {
   fødselsdato: string;
   ident: string;
   oppholdsland: string;
-  forsørgeransvar: "true" | "false" | undefined;
-  kvalifiserer: "true" | "false" | undefined;
+  forsørgeransvar: "true" | "false" | "";
+  kvalifiserer: "true" | "false" | "";
   begrunnelse: string;
 }
 
@@ -35,9 +35,8 @@ const RvfTextField = ({ name, label }: { name: string; label: string }) => {
 
 interface BarnefeltProps {
   onDelete: () => void;
-  orkestratorLandliste: orkestratorComponents["schemas"]["Land"][];
 }
-const Barneskjema = ({ onDelete, orkestratorLandliste }: BarnefeltProps) => {
+const Barneskjema = ({ onDelete }: BarnefeltProps) => {
   const barnForm = useFormContext<SkjemaBarn>();
 
   const datoValue = barnForm.field("fødselsdato").value();
@@ -73,7 +72,7 @@ const Barneskjema = ({ onDelete, orkestratorLandliste }: BarnefeltProps) => {
         />
       </DatePicker>
       <Select {...barnForm.getInputProps("oppholdsland")} label="Oppholdsland">
-        {orkestratorLandliste.map((land) => (
+        {landliste.map((land) => (
           <option key={land.alpha3kode} value={land.alpha3kode}>
             {land.navn}
           </option>
