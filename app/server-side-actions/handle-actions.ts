@@ -27,9 +27,9 @@ import { logger } from "~/utils/logger.utils";
 
 import { ferdigstillInnsendingAction } from "./ferdigstill-innsending-action";
 import { ferdigstillOppfolgingAction } from "./ferdigstill-oppfolging-action";
+import { lagreBarnelistePeriodeAction } from "./lagre-barneliste-periode-action";
 import { lagreGodkjentBrevIGosysAction } from "./lagre-godkjent-brev-i-gosys-action";
 import { lagreMeldingOmVedtakKildeAction } from "./lagre-melding-om-vedtak-kilde-action";
-import { opprettBarnelistePeriodeAction } from "./opprett-barneliste-periode-action";
 import { opprettOppfolgingAction } from "./opprett-oppfolging-action";
 
 export async function handleActions(request: Request, params: ActionFunctionArgs["params"]) {
@@ -111,7 +111,8 @@ export async function handleActions(request: Request, params: ActionFunctionArgs
       return await redigerOppfolgingAction(request, formData);
 
     case "opprett-barneliste-periode":
-      return await opprettBarnelistePeriodeAction(request, params, formData);
+    case "endre-barneliste-periode":
+      return await lagreBarnelistePeriodeAction(request, params, formData);
 
     case "ferdigstill-innsending":
       return await ferdigstillInnsendingAction(request, formData);

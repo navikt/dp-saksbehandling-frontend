@@ -1,12 +1,12 @@
 import type { ShouldRevalidateFunctionArgs } from "react-router";
 
 export function shouldRevalidateBehandling({
-  currentUrl,
-  nextUrl,
+  currentParams,
+  nextParams,
   formMethod,
   defaultShouldRevalidate,
 }: ShouldRevalidateFunctionArgs) {
-  if (currentUrl.pathname === nextUrl.pathname && formMethod === undefined) {
+  if (currentParams.behandlingId === nextParams.behandlingId && formMethod === undefined) {
     return false;
   }
 

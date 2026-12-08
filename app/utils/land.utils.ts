@@ -250,6 +250,10 @@ const norwegianCountryNames: Record<string, string> = {
   ALA: "Åland",
 };
 
+export const landliste = Object.entries(norwegianCountryNames)
+  .map(([alpha3kode, navn]) => ({ alpha3kode, navn }))
+  .sort((a, b) => a.navn.localeCompare(b.navn, "nb"));
+
 export function hentNorskLandnavn(isoA3Kode?: string): string | undefined {
   return isoA3Kode ? (norwegianCountryNames[isoA3Kode.toUpperCase()] ?? isoA3Kode) : isoA3Kode;
 }

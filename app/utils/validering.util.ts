@@ -576,29 +576,64 @@ export function hentValideringForOpprettBehandlingApi() {
   ]);
 }
 
+function hentBarneperiodeFelter() {
+  return z
+    .object({
+      _action: z.enum(["opprett-barneliste-periode", "endre-barneliste-periode"]),
+      behandlingId: z.string().min(1, { message: "Det mangler behandlingId i skjema" }),
+      soknadBarnId: z.preprocess(
+        (verdi) => (verdi === "" || verdi === "undefined" ? undefined : verdi),
+        z.string().optional(),
+      ),
+      gyldigFraOgMed: z.iso.date({ message: "Du må velge en gyldig fra og med dato" }),
+      gyldigTilOgMed: z.preprocess(
+        (verdi) => (verdi === "" || verdi === "undefined" ? undefined : verdi),
+        z.iso.date({ message: "Du må velge en gyldig til og med dato" }).optional(),
+      ),
+      begrunnelse: z.string().min(1, { message: "Du må skrive en begrunnelse" }),
+      barn: z.array(
+        z.object({
+          kilde: z
+            .enum(["Register", "Søknad", "Saksbehandler"], { message: "Du må velge en kilde" })
+            .optional(),
+          fornavnOgMellomnavn: z.string().min(1, { message: "Du må skrive fornavn" }),
+          etternavn: z.string().min(1, { message: "Du må skrive etternavn" }),
+          fødselsdato: z.string().min(1, { message: "Du må skrive fødselsdato" }),
+          ident: z.string().optional(),
+          oppholdsland: z.string().min(1, { message: "Du må velge et land" }),
+          forsørgeransvar: z.stringbool({ message: "Du må velge et svar" }),
+          kvalifiserer: z.stringbool({ message: "Du må velge et svar" }),
+          begrunnelse: z.string().optional(),
+        }),
+      ),
+    })
+    .refine(
+      ({ gyldigFraOgMed, gyldigTilOgMed }) => !gyldigTilOgMed || gyldigTilOgMed >= gyldigFraOgMed,
+      {
+        message: "Til og med må være samme dag som eller etter fra og med",
+        path: ["gyldigTilOgMed"],
+      },
+    );
+}
+
 export function hentValideringForNyBarneperiode() {
-  return z.object({
+  return hentBarneperiodeFelter().safeExtend({
     _action: z.literal("opprett-barneliste-periode"),
-    behandlingId: z.string().min(1, { message: "Det mangler behandlingId i skjema" }),
-    soknadBarnId: z.string().optional(),
-    gyldigFraOgMed: z.string({ message: "Du må velge en gyldig fra og med dato" }),
-    begrunnelse: z.string().min(1, { message: "Du må skrive en begrunnelse" }),
-    barn: z.array(
-      z.object({
-        kilde: z
-          .enum(["Register", "Søknad", "Saksbehandler"], { message: "Du må velge en kilde" })
-          .optional(),
-        fornavnOgMellomnavn: z.string().min(1, { message: "Du må skrive fornavn" }),
-        etternavn: z.string().min(1, { message: "Du må skrive etternavn" }),
-        fødselsdato: z.string().min(1, { message: "Du må skrive fødselsdato" }),
-        ident: z.string().optional(),
-        oppholdsland: z.string().min(1, { message: "Du må velge et land" }),
-        forsørgeransvar: z.stringbool({ message: "Du må velge et svar" }),
-        kvalifiserer: z.stringbool({ message: "Du må velge et svar" }),
-        begrunnelse: z.string().optional(),
-      }),
-    ),
   });
+}
+
+export function hentValideringForEndreBarneperiode() {
+  return hentBarneperiodeFelter().safeExtend({
+    _action: z.literal("endre-barneliste-periode"),
+    opplysningId: z.string().min(1, "Det mangler opplysningId i skjema"),
+  });
+}
+
+export function hentValideringForBarneperiode() {
+  return z.discriminatedUnion("_action", [
+    hentValideringForNyBarneperiode(),
+    hentValideringForEndreBarneperiode(),
+  ]);
 }
 
 export function hentValideringForFlyttBehandlingTilNySak() {
