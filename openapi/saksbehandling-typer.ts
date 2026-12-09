@@ -1587,7 +1587,7 @@ export interface paths {
             };
             responses: {
                 /** @description Vellykket oppdatering av opplysning i klage */
-                201: {
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -1595,6 +1595,64 @@ export interface paths {
                 };
                 /** @description Klagen eller opplysningen ble ikke funnet */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpProblem"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/klage/{behandlingId}/flytt-til-annen-sak": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Flytt klage til en annen sak */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    behandlingId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FlyttKlageTilAnnenSak"];
+                };
+            };
+            responses: {
+                /** @description Klagen er flyttet til en annen sak */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Klagen ble ikke funnet */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpProblem"];
+                    };
+                };
+                /** @description Feil */
+                default: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -1935,6 +1993,54 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/person/sak-liste": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PersonIdent"];
+                };
+            };
+            responses: {
+                /** @description Vellykket respons med en liste over saker som tilhører personen */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TynnSak"][];
+                    };
+                };
+                /** @description Feil */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpProblem"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -2548,7 +2654,7 @@ export interface components {
          * @description Kategorisering av emneknagger for enklere gruppering og filtrering i frontend
          * @enum {string}
          */
-        EmneknaggKategori: "RETTIGHET" | "GJENOPPTAK" | "SOKNADSRESULTAT" | "AVSLAGSGRUNN" | "AVBRUTT_GRUNN" | "PAA_VENT" | "ETTERSENDING" | "OPPFOLGING_ARSAK" | "BEHANDLET_HENDELSE_TYPE" | "UDEFINERT";
+        EmneknaggKategori: "RETTIGHET" | "GJENOPPTAK" | "SOKNADSRESULTAT" | "AVSLAGSGRUNN" | "AVBRUTT_GRUNN" | "PAA_VENT" | "ETTERSENDING" | "MELDEPERIODE" | "OPPFOLGING_ARSAK" | "BEHANDLET_HENDELSE_TYPE" | "UDEFINERT";
         /** @enum {string} */
         OppgaveTilstand: "KLAR_TIL_BEHANDLING" | "UNDER_BEHANDLING" | "KLAR_TIL_KONTROLL" | "UNDER_KONTROLL" | "FERDIG_BEHANDLET" | "PAA_VENT" | "AVVENTER_LÅS_AV_BEHANDLING" | "AVVENTER_OPPLÅSING_AV_BEHANDLING" | "AVBRUTT" | "AVBRUTT_MASKINELT";
         /** @enum {string} */
@@ -2602,6 +2708,10 @@ export interface components {
         };
         NesteOppgave: {
             queryParams: string;
+        };
+        FlyttKlageTilAnnenSak: {
+            /** Format: uuid */
+            sakId: string;
         };
         AvbrytOppgave: {
             aarsak: components["schemas"]["AvbrytOppgaveAarsak"];
