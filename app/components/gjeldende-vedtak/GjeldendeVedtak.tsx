@@ -119,7 +119,7 @@ export function GjeldendeVedtak({ status }: IProps) {
         )}
         {status.underUtdanningEllerOpplæring !== undefined && (
           <VerdiMedTittel
-            visBorder={true}
+            visBorder={false}
             label={"Under utdanning eller opplæring"}
             verdi={
               status.underUtdanningEllerOpplæring ? (
