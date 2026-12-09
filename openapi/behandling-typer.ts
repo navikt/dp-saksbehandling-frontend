@@ -1094,6 +1094,47 @@ export interface paths {
     };
 }
 export interface webhooks {
+    "s\u00F8knadsbehandling_opprettet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Publiseres når en behandling av en søknad opprettes
+         * @description Tynn hendelse med henvisning til søknadId. Publiseres på rapid-topicet, ikke via HTTP.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["SoknadsbehandlingOpprettet"];
+                };
+            };
+            responses: {
+                /** @description Meldingen er mottatt */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "s\u00F8knadsbehandling_ferdig": {
         parameters: {
             query?: never;
@@ -1613,7 +1654,10 @@ export interface components {
             datatype: "periode";
         };
         Barneliste: {
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @deprecated
+             */
             "s\u00F8knadBarnId"?: string;
             verdi: components["schemas"]["BarnVerdi"][];
             /**
@@ -1714,181 +1758,6 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
-        Vedtak: {
-            /** Format: uuid */
-            behandlingId: string;
-            /** @deprecated */
-            "basertP\u00E5Behandlinger"?: string[];
-            /** Format: uuid */
-            "basertP\u00E5Behandling"?: string | null;
-            fagsakId: string;
-            automatisk?: boolean;
-            /** @description Person vedtak gjelder for */
-            ident: components["schemas"]["Personident"];
-            /**
-             * Format: date-time
-             * @description Når vedtaket ble fattet
-             */
-            vedtakstidspunkt: string;
-            /**
-             * Format: date
-             * @description Hvilken dato vedtaket har virkning fra
-             */
-            virkningsdato: string;
-            /** @description Hvilke saksbehandlere har vært involvert i behandlingen */
-            behandletAv: components["schemas"]["BehandletAv"][];
-            /** @description Hvilken hendelse som utløste behandlingen */
-            behandletHendelse: components["schemas"]["Hendelse"];
-            /**
-             * @description En liste over vilkår som er vurdert i behandlingen
-             * @example [
-             *       {
-             *         "navn": "Opphold i Norge",
-             *         "hjemmel": "Folketrygdloven § 4-2",
-             *         "status": "Oppfylt",
-             *         "virkningsdato": "2021-01-01T12:00:00Z"
-             *       },
-             *       {
-             *         "navn": "Krav til minsteinntekt",
-             *         "hjemmel": "Folketrygdloven § 4-4",
-             *         "status": "IkkeOppfylt",
-             *         "virkningsdato": "2021-01-01T12:00:00Z"
-             *       }
-             *     ]
-             */
-            "vilk\u00E5r": components["schemas"]["Vilkaar"][];
-            /** @description Hvilke rettigheter som er fastsatt i vedtaket */
-            fastsatt: {
-                utfall: boolean;
-                /** @enum {string} */
-                status?: "Innvilget" | "Avslått" | "Stanset" | "Avsluttet";
-                grunnlag?: {
-                    grunnlag: number;
-                    begrunnelse?: components["schemas"]["Forklaring"];
-                };
-                fastsattVanligArbeidstid?: {
-                    vanligArbeidstidPerUke: number;
-                    nyArbeidstidPerUke: number;
-                    begrunnelse?: components["schemas"]["Forklaring"];
-                };
-                sats?: {
-                    dagsats?: number;
-                    dagsatsMedBarnetillegg: number;
-                    begrunnelse?: components["schemas"]["Forklaring"];
-                    barn?: components["schemas"]["Barn"][];
-                };
-                samordning?: components["schemas"]["Samordning"][];
-                /**
-                 * @example [
-                 *       {
-                 *         "navn": "Dagpengeperiode",
-                 *         "type": "uker",
-                 *         "verdi": 52
-                 *       },
-                 *       {
-                 *         "navn": "Permitteringsperiode",
-                 *         "type": "uker",
-                 *         "verdi": 26
-                 *       },
-                 *       {
-                 *         "navn": "Egenandel",
-                 *         "type": "beløp",
-                 *         "verdi": 3000
-                 *       }
-                 *     ]
-                 */
-                kvoter?: components["schemas"]["Kvote"][];
-            };
-            /**
-             * @example {
-             *       "kvoter": [
-             *         {
-             *           "navn": "Dagpengeperiode",
-             *           "type": "dager",
-             *           "verdi": 230
-             *         },
-             *         {
-             *           "navn": "Permitteringsperiode",
-             *           "type": "dager",
-             *           "verdi": 130
-             *         },
-             *         {
-             *           "navn": "Egenandel",
-             *           "type": "beløp",
-             *           "verdi": 0
-             *         }
-             *       ]
-             *     }
-             */
-            "gjenst\u00E5ende"?: {
-                kvoter?: components["schemas"]["Kvote"][];
-            };
-            /**
-             * @example [
-             *       {
-             *         "dato": "2021-01-01",
-             *         "sats": 1000,
-             *         "gradertSats": 500,
-             *         "utbetaling": 300
-             *       },
-             *       {
-             *         "dato": "2021-01-15",
-             *         "sats": 1000,
-             *         "gradertSats": 500,
-             *         "utbetaling": 500
-             *       }
-             *     ]
-             */
-            utbetalinger: components["schemas"]["Utbetaling"][];
-            opplysninger: components["schemas"]["Opplysning"][];
-        };
-        /**
-         * @example [
-         *       {
-         *         "type": "Sykepenger",
-         *         "beløp": 100,
-         *         "grad": 20
-         *       },
-         *       {
-         *         "type": "Pensjon fra en offentlig tjenestepensjonsordning beløp",
-         *         "beløp": 100,
-         *         "grad": 0
-         *       }
-         *     ]
-         */
-        Samordning: {
-            type: string;
-            "bel\u00F8p": number;
-            grad: number;
-        };
-        /** @description En tynn versjon av regeltre og data som førte til resultatet */
-        Forklaring: Record<string, never>;
-        Vilkaar: {
-            navn: components["schemas"]["VilkaarNavn"];
-            hjemmel?: string;
-            /** @enum {string} */
-            status: "Oppfylt" | "IkkeOppfylt";
-            /** Format: date-time */
-            vurderingstidspunkt: string;
-            periode?: components["schemas"]["Periode"];
-        };
-        Barn: {
-            /** Format: date */
-            "f\u00F8dselsdato"?: string;
-            kvalifiserer?: boolean;
-        };
-        Kvote: {
-            navn?: string;
-            /** @enum {string} */
-            type?: "dager" | "uker" | "beløp";
-            verdi?: number;
-        };
-        Periode: {
-            /** Format: date */
-            fraOgMed: string;
-            /** Format: date */
-            tilOgMed?: string;
-        };
         LukketPeriode: {
             /** Format: date */
             fraOgMed: string;
@@ -1942,11 +1811,23 @@ export interface components {
              */
             skjedde: string;
         };
+        /** @description Tynn Kafka-melding publisert (ikke en del av HTTP-API-et) når en behandling av en søknad opprettes, med henvisning til søknadId. */
+        SoknadsbehandlingOpprettet: {
+            ident: string;
+            /** Format: uuid */
+            behandlingId: string;
+            /** Format: uuid */
+            behandlingsskjedeId: string;
+            /** Format: uuid */
+            "s\u00F8knadId": string;
+        };
         /** @description Tynn Kafka-melding publisert (ikke en del av HTTP-API-et) når en behandling av en søknad er ferdigstilt, med henvisning til søknadId og utfallet av behandlingen. */
         SoknadsbehandlingFerdig: {
             ident: string;
             /** Format: uuid */
             behandlingId: string;
+            /** Format: uuid */
+            behandlingsskjedeId: string;
             /** Format: uuid */
             "s\u00F8knadId": string;
             "f\u00F8rteTil": components["schemas"]["Avgj\u00F8relse"];
@@ -1957,6 +1838,8 @@ export interface components {
             ident: string;
             /** Format: uuid */
             behandlingId: string;
+            /** Format: uuid */
+            behandlingsskjedeId: string;
             /** Format: uuid */
             "s\u00F8knadId": string;
             "\u00E5rsak"?: string;
@@ -2015,6 +1898,21 @@ export interface components {
             sisteMeldeperiode?: components["schemas"]["LukketPeriode"];
             /** @description Antall gjenstående dager med rett på dagpenger */
             "gjenst\u00E5endeDager"?: number;
+            /** @description Antall dager med sanksjon som gjenstår */
+            "gjenst\u00E5endeSanksjonsdager"?: number;
+            /** @description Antall bortfallsdager som gjenstår */
+            "gjenst\u00E5endeBortfallsdager"?: number;
+            /** @description Antall stønadsuker (dagpengeperiode) */
+            "antallSt\u00F8nadsuker"?: number;
+            /**
+             * Format: double
+             * @description Fastsatt arbeidstid per uke før tap, i timer
+             */
+            fastsattArbeidstidPerUke?: number;
+            /** @description Antall barn som gir rett til barnetillegg */
+            antallBarnSomGirRettTilBarnetillegg?: number;
+            /** @description Om brukeren er under utdanning eller opplæring */
+            "underUtdanningEllerOppl\u00E6ring"?: boolean;
             /**
              * Format: date-time
              * @description Tidspunktet siste ferdigstilte behandling i saken ble ferdig
@@ -2036,8 +1934,6 @@ export interface components {
             /** @description Hvilken avgjørelse behandlingen førte til, hvis den er ferdig */
             "f\u00F8rteTil"?: components["schemas"]["Avgj\u00F8relse"];
         };
-        /** @enum {string} */
-        VilkaarNavn: "Er medlemmet ikke påvirket av streik eller lock-out?" | "Krav til arbeidssøker" | "Krav til tap av arbeidsinntekt" | "Krav til tap av arbeidsinntekt og arbeidstid" | "Krav til utdanning eller opplæring" | "Mottar ikke andre fulle ytelser" | "Oppfyller krav til ikke utestengt" | "Oppfyller kravet til alder" | "Oppfyller kravet til framsatt søknad" | "Oppfyller kravet til heltid- og deltidsarbeid" | "Oppfyller kravet til ikke gi mangelfull informasjon" | "Oppfyller kravet til medlemskap" | "Oppfyller kravet til minsteinntekt" | "Oppfyller kravet til mobilitet" | "Oppfyller kravet til opphold i Norge" | "Oppfyller kravet til opphold i Norge eller unntak" | "Oppfyller kravet til permittering" | "Oppfyller kravet til permittering i fiskeindustrien" | "Oppfyller kravet til verneplikt" | "Oppfyller kravet til å ta ethvert arbeid" | "Oppfyller kravet til å være arbeidsfør" | "Oppfyller meldeplikt" | "Registrert som arbeidssøker på søknadstidspunktet" | "Tap av arbeidstid er minst terskel" | "Utfall etter samordning" | "Oppfyller kravet for gjenopptak av stønadsperiode" | "Er ilagt tidsbegrenset bortfall av dagpenger" | "Er ilagt sanskjonsperiode ved selvforskyldt arbeidsløshet" | "Tre påfølgende meldeperioder uten tilstrekkelig tap av arbeidstid § 10-4 annet ledd" | "Oppfyller kravet til eksport" | "Oppfyller medlemmets opplysningsplikt" | "Etablering godkjent";
     };
     responses: never;
     parameters: never;

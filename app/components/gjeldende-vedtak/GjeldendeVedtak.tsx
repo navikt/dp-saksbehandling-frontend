@@ -23,7 +23,7 @@ export function GjeldendeVedtak({ status }: IProps) {
         Gjeldende vedtak
       </Heading>
 
-      <div className={"flex gap-12 pt-2"}>
+      <div className={"flex flex-wrap gap-8 pt-2"}>
         <>
           <VerdiMedTittel
             visBorder={false}
@@ -85,6 +85,81 @@ export function GjeldendeVedtak({ status }: IProps) {
               : "--"
           }
         />
+        {status.antallStønadsuker !== undefined && (
+          <VerdiMedTittel
+            visBorder={false}
+            label={"Antall stønadsuker"}
+            verdi={formaterOpplysningVerdi({
+              verdi: status.antallStønadsuker,
+              enhet: "uker",
+              datatype: "heltall",
+            })}
+          />
+        )}
+        {status.fastsattArbeidstidPerUke !== undefined && (
+          <VerdiMedTittel
+            visBorder={false}
+            label={"Fastsatt arbeidstid per uke"}
+            verdi={formaterOpplysningVerdi({
+              verdi: status.fastsattArbeidstidPerUke,
+              enhet: "timer",
+              datatype: "desimaltall",
+            })}
+          />
+        )}
+        {status.antallBarnSomGirRettTilBarnetillegg !== undefined && (
+          <VerdiMedTittel
+            visBorder={false}
+            label={"Antall barn som gir rett til barnetillegg"}
+            verdi={formaterOpplysningVerdi({
+              verdi: status.antallBarnSomGirRettTilBarnetillegg,
+              datatype: "heltall",
+            })}
+          />
+        )}
+        {status.underUtdanningEllerOpplæring !== undefined && (
+          <VerdiMedTittel
+            visBorder={true}
+            label={"Under utdanning eller opplæring"}
+            verdi={
+              status.underUtdanningEllerOpplæring ? (
+                <div>
+                  <Tag variant={"outline"} data-color={"success"} size={"small"}>
+                    Ja
+                  </Tag>
+                </div>
+              ) : (
+                <div>
+                  <Tag variant={"outline"} data-color={"danger"} size={"small"}>
+                    Nei
+                  </Tag>
+                </div>
+              )
+            }
+          />
+        )}
+        {status.gjenståendeSanksjonsdager !== undefined && status.gjenståendeSanksjonsdager > 0 && (
+          <VerdiMedTittel
+            visBorder={false}
+            label={"Gjenstående sanksjonsdager"}
+            verdi={formaterOpplysningVerdi({
+              verdi: status.gjenståendeSanksjonsdager,
+              enhet: "dager",
+              datatype: "heltall",
+            })}
+          />
+        )}
+        {status.gjenståendeBortfallsdager !== undefined && status.gjenståendeBortfallsdager > 0 && (
+          <VerdiMedTittel
+            visBorder={false}
+            label={"Gjenstående bortfallsdager"}
+            verdi={formaterOpplysningVerdi({
+              verdi: status.gjenståendeBortfallsdager,
+              enhet: "dager",
+              datatype: "heltall",
+            })}
+          />
+        )}
         {status.sistEndret && (
           <VerdiMedTittel
             visBorder={false}
