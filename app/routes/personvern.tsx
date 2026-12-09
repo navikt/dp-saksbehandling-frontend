@@ -73,11 +73,9 @@ export default function Personvern() {
           <BodyLong className="flex flex-col gap-6">
             <span>
               Vi behandler opplysninger om navnet ditt, saksbehandler ID og enheten din for å
-              behandle en sak i DP-sak. Behandlingen er nødvendig for å utøve offentlig myndighet og
+              behandle en sak i dp-sak. Behandlingen er nødvendig for å utøve offentlig myndighet og
               har grunnlag i personvernforordningen artikkel 6 nr. 1 bokstav e. Supplerende
-              behandlingsgrunnlag er enten folketrygdloven § 22-15, barnetrygdloven § 13,
-              kontantstøtteloven § 11 eller arbeidsmarkedsloven § 22, avhengig av ytelsen saken
-              gjelder.
+              behandlingsgrunnlag er folketrygdloven kapittel 4.
             </span>
             <span>
               Behandlingsgrunnlaget for bruk av Innblikk er personvernforordningen artikkel 6 nr. 1
@@ -194,8 +192,8 @@ export default function Personvern() {
           </Heading>
           <BodyLong className="flex flex-col gap-6">
             <span>
-              Som saksbehandler i DP-sak utfører du oppgaver som Nav er pålagt gjennom
-              folketrygdloven § 22-15, Nav-loven § 4a mv. Behandlingsgrunnlaget vi bruker for å
+              Som saksbehandler i dp-sak utfører du oppgaver som Nav er pålagt gjennom
+              folketrygdloven kapittel 4, Nav-loven § 4a mv. Behandlingsgrunnlaget vi bruker for å
               behandle ansattes personopplysninger i denne sammenheng er personvernforordningen
               artikkel 6 (1) bokstav f som tillater behandling av personopplysninger som er
               nødvendige for formål knyttet til de berettigede interessene Nav har for å utvikle
