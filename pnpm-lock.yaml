@@ -179,8 +179,8 @@ importers:
         specifier: 2.16.0
         version: 2.16.0
       '@grafana/faro-web-tracing':
-        specifier: 2.15.0
-        version: 2.15.0(supports-color@5.5.0)
+        specifier: 2.16.0
+        version: 2.16.0(supports-color@5.5.0)
       '@graphql-typed-document-node/core':
         specifier: 3.2.0
         version: 3.2.0(graphql@17.1.0)
@@ -998,8 +998,8 @@ packages:
   '@grafana/faro-web-sdk@2.16.0':
     resolution: {integrity: sha512-j97AqmFqDIcs8su4Jxuh/+TfJ2/HNRw9YDxAGUzHbapcjPSwpfwCUW28oagdOtu5gJxpAMv6MKiWhKYFvSQDkw==}
 
-  '@grafana/faro-web-tracing@2.15.0':
-    resolution: {integrity: sha512-b2h/6H45Q6+u+BeM6HemA9P5keYYDeS6/Aum3rxXDuVGf/fc1HTKeub0FpR37bKpOEcElF5NHniSmT8zuD9V0Q==}
+  '@grafana/faro-web-tracing@2.16.0':
+    resolution: {integrity: sha512-9CVuyzc049Q9YA9uQ3m32JJc7QK7eYOgX8cP7wcAjpaUHkhS5u5WFrftV8ESSjEzXNzU7Q1D0L/pQbxhqrTanA==}
 
   '@graphql-codegen/add@8.0.0':
     resolution: {integrity: sha512-V6P890QPPvafeKM+uU+3u4NAqpGmtcWE5tHYl7KPjvlUKul4g5Ou4uKvTrlVchM3aR2E4LgX4dR7K9lPxDJntQ==}
@@ -6752,7 +6752,7 @@ snapshots:
       ua-parser-js: 1.0.41
       web-vitals: 6.2.0
 
-  '@grafana/faro-web-tracing@2.15.0(supports-color@5.5.0)':
+  '@grafana/faro-web-tracing@2.16.0(supports-color@5.5.0)':
     dependencies:
       '@grafana/faro-web-sdk': 2.16.0
       '@opentelemetry/api': 1.9.1
