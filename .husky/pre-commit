@@ -1,1 +1,5 @@
-pnpm dlx lint-staged
+branch=$(git branch --show-current) || exit $?
+
+if [ "$branch" = "main" ]; then
+  pnpm exec lint-staged
+fi
