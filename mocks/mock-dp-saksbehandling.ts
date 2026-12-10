@@ -425,7 +425,7 @@ export const mockDpSaksbehandling = [
         }
       }
 
-      return response(201).empty();
+      return response(204).empty();
     },
   ),
 

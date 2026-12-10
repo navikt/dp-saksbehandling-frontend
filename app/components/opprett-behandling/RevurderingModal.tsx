@@ -20,24 +20,15 @@ export const RevurderingModal = forwardRef<HTMLDialogElement>((props, modalRef) 
       ref={modalRef}
       header={{
         icon: <FilePlusIcon aria-hidden />,
-        heading: "Opprett revurdering for å revurdere en behandling",
+        heading: "Opprett revurdering",
       }}
       width={620}
     >
       <Modal.Body className={"flex flex-col gap-2"}>
         <BodyLong>
-          Den nye behandlingen er basert på opplysninger i siste fullførte behandling. Du kan endre
-          opplysninger tilbake i tid for å revurdere og omgjøre vedtaket.
+          Den nye behandlingen er basert på opplysningene i den siste fullførte behandlingen. Du kan
+          endre opplysninger både tilbake og frem i tid.
         </BodyLong>
-
-        <BodyLong>
-          Hvis du i stedet vil endre opplysninger fram i tid for å lage et nytt vedtak, må du velge
-          &#34;Ny manuell behandling&#34; istedenfor &#34;Revurdering&#34;.
-        </BodyLong>
-
-        <BodyLong>Du kan avbryte, men ikke slette den nye behandlingen.</BodyLong>
-
-        <BodyLong>Er du sikker på at du vil opprette en ny behandling?</BodyLong>
       </Modal.Body>
 
       <Modal.Footer>
