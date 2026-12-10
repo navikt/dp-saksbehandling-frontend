@@ -20,7 +20,7 @@ export default function Personvern() {
             </Button>
             <Heading size="xlarge">Personvern</Heading>
             <BodyLong className="font-semibold">
-              Slik håndterer vi personvern og sikkerhet i DP-sak
+              Slik håndterer vi personvern og sikkerhet i Dagpenger saksbehandling
             </BodyLong>
           </VStack>
         </Page.Block>
@@ -29,11 +29,12 @@ export default function Personvern() {
       <Page.Block width="text" className="flex flex-col gap-12 py-12" gutters>
         <VStack gap="space-16">
           <Heading size="large" level="2">
-            Hva er DP-sak?
+            Hva er Dagpenger saksbehandling (DP-sak)?
           </Heading>
           <BodyLong>
-            DP-sak er et saksbehandlingssystem for å behandle dagpenger etter folketrygdloven
-            kapittel 4 og tilhørende bestemmelser. Løsningen utvikles og driftes av{" "}
+            Dagpenger saksbehandling (heretter forkortet til DP-sak) er et saksbehandlingssystem for
+            å behandle dagpenger etter folketrygdloven kapittel 4 og tilhørende bestemmelser.
+            Løsningen utvikles og driftes av{" "}
             <Link
               href="https://teamkatalog.nav.no/team/09db4c8b-69bc-4f9a-8446-d55c3a864faa"
               target="_blank"
@@ -73,7 +74,7 @@ export default function Personvern() {
           <BodyLong className="flex flex-col gap-6">
             <span>
               Vi behandler opplysninger om navnet ditt, saksbehandler ID og enheten din for å
-              behandle en sak i dp-sak. Behandlingen er nødvendig for å utøve offentlig myndighet og
+              behandle en sak i DP-sak. Behandlingen er nødvendig for å utøve offentlig myndighet og
               har grunnlag i personvernforordningen artikkel 6 nr. 1 bokstav e. Supplerende
               behandlingsgrunnlag er folketrygdloven kapittel 4.
             </span>
@@ -137,7 +138,7 @@ export default function Personvern() {
             <span>
               Eksempler på målinger er navigasjon eller hvor lang tid saksbehandler bruker per steg
               i DP-sak. Dette med hensikt om å gjøre løsningen mer brukervennlig, effektiv og sikre
-              god kvalitet i sakbehandling av tilbakekrevingssaker.
+              god kvalitet i saksbehandling av dagpengesaker.
             </span>
           </BodyLong>
         </VStack>
@@ -150,8 +151,15 @@ export default function Personvern() {
             Innblikk (Umami) gir statistikk og analyse av hvordan DP-sak brukes. Innblikk bruker
             ikke informasjonskapsler, men henter inn opplysninger om nettleseren din for å lage en
             unik ID. Denne ID-en brukes for å skille deg fra andre brukere. For å hindre
-            identifisering, bruker Innblikk en egenutviklet proxy som vasker bort deler av
-            IP-adressen din før dataene sendes til verktøyet.
+            identifisering, bruker Innblikk en egenutviklet applikasjon som vasker bort deler av
+            IP-adressen din før dataene sendes til verktøyet. Innblikk utvikles og driftes av{" "}
+            <Link
+              href="https://teamkatalog.nav.no/team/26dba481-fd96-40a8-b47d-b1ad0002bc74"
+              target="_blank"
+            >
+              Team ResearchOps
+            </Link>
+            .
           </BodyLong>
         </VStack>
 
@@ -168,10 +176,9 @@ export default function Personvern() {
               >
                 Team Støtte til saksbehandler
               </Link>{" "}
-              bruker målingsverktøyet Innblikk så logger Innblikk Nav-identen til den i teamet som
-              kjører spørringer. Dette gjør at Team ResearchOPS kan logge hvem som har kjørt hvilke
-              spørringer, og er en del av deres sikkerhetsrutine for å beskytte data innsamlet med
-              målingsverktøyet Innblikk.
+              bruker Innblikk, logges Nav-identen til den i teamet som kjører spørringene. Loggen
+              over hvem som har kjørt hvilke spørringer brukes som en del av Team ResearchOps sin
+              sikkerhetsrutine for å beskytte innsamlet data i Innblikk.
             </span>
             <span>
               Loggene brukes kun til statistikk, avvik og sikkerhetsformål. Eksempelvis i
@@ -192,7 +199,7 @@ export default function Personvern() {
           </Heading>
           <BodyLong className="flex flex-col gap-6">
             <span>
-              Som saksbehandler i dp-sak utfører du oppgaver som Nav er pålagt gjennom
+              Som saksbehandler i DP-sak utfører du oppgaver som Nav er pålagt gjennom
               folketrygdloven kapittel 4, Nav-loven § 4a mv. Behandlingsgrunnlaget vi bruker for å
               behandle ansattes personopplysninger i denne sammenheng er personvernforordningen
               artikkel 6 (1) bokstav f som tillater behandling av personopplysninger som er
@@ -202,14 +209,11 @@ export default function Personvern() {
             <span>
               Dette behandlingsgrunnlaget gir den registrerte (den personopplysningene gjelder) rett
               til å protestere mot behandlingen etter personvernforordningen artikkel 21. Det betyr
-              at du kan protestere mot behandlingen vi gjør av dine personopplysninger i
-              brukeratferdsverktøyet Innblikk.
+              at du kan protestere mot behandlingen vi gjør av dine personopplysninger i Innblikk.
             </span>
             <span>
-              Ved en protest ber vi om at du som saksbehandler argumentere for at det er grunner
-              knyttet til din særlige situasjon som tilsier at behandlingen må stanses.
-            </span>
-            <span>
+              Ved en protest ber vi om at du som saksbehandler argumenterer for at det er grunner
+              knyttet til din særlige situasjon som tilsier at behandlingen må stanses.{" "}
               <Link
                 href="https://teamkatalog.nav.no/team/09db4c8b-69bc-4f9a-8446-d55c3a864faa"
                 target="_blank"
@@ -218,10 +222,7 @@ export default function Personvern() {
               </Link>{" "}
               vil da stanse behandlingen, med mindre det foreligger tvingende berettigede grunner
               for behandlingen som går foran dine interesser, rettigheter og friheter, jf.
-              personvernforordningen artikkel 21.
-            </span>
-            <span>
-              Protesten kan sendes til{" "}
+              personvernforordningen artikkel 21. Protesten kan sendes til{" "}
               <Link href="mailto:nav.ytelsesavdelingen.kontroll.og.internasjonalt@nav.no">
                 nav.ytelsesavdelingen.kontroll.og.internasjonalt@nav.no
               </Link>{" "}
