@@ -28,6 +28,21 @@ pnpm dev
 
 Appen kjører nå på `http://localhost:3000` med mockede API-er (MSW).
 
+## Kvalitetssjekker
+
+På `main` kjører pre-commit ESLint på staged JavaScript- og TypeScript-filer, og typesjekk av prosjektet.
+På andre brancher hoppes pre-commit-sjekkene over. Prettier kjøres gjennom ESLint for TypeScript-filer.
+På hver push kjører GitHub Actions lint, typesjekk og tester parallelt med byggejobben.
+Begge jobbene må lykkes før deploy.
+
+Sjekkene kan også kjøres lokalt:
+
+```sh
+pnpm lint --max-warnings 0
+pnpm type-check
+pnpm test
+```
+
 ## Kjøre mot dev-APIer i localhost
 
 Vi trenger `access_token` for å kunne kjøre requester mot backend-endepunkter. Vi må ha et token per tjeneste og env-variabelen `USE_MSW="false"` må være satt.
