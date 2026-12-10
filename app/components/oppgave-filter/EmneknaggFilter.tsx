@@ -19,6 +19,7 @@ const emneknaggNavn: Record<Kategori, string> = {
   OPPFOLGING_ARSAK: "Oppfølging",
   BEHANDLET_HENDELSE_TYPE: "Behandlet hendelse",
   UDEFINERT: "Annet",
+  MELDEPERIODE: "Meldeperiode",
 };
 
 interface Props {

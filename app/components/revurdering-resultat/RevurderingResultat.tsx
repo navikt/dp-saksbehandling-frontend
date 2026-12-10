@@ -30,7 +30,7 @@ export function hentBetalingsopplysning(
 export function RevurderingResultat() {
   const { behandling, forrigeBehandling } = useBehandling();
   const [utvidTabell, setUtvidTabell] = useState(false);
-  const [sortOrder, setSortOrder] = useState<"eldste" | "nyeste">("eldste");
+  const [sortOrder, setSortOrder] = useState<"eldste" | "nyeste">("nyeste");
 
   const pengerSomSkalUtbetalesDenneBehandling = hentBetalingsopplysning(behandling);
   if (!pengerSomSkalUtbetalesDenneBehandling) {
@@ -75,8 +75,8 @@ export function RevurderingResultat() {
             size="small"
           >
             <div className="flex flex-row gap-4">
-              <Radio value="eldste">Eldste først</Radio>
               <Radio value="nyeste">Nyeste først</Radio>
+              <Radio value="eldste">Eldste først</Radio>
             </div>
           </RadioGroup>
 
