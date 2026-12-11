@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { components } from "@/openapi/saksbehandling-typer";
 import { FerdigstillOppgaveSkjema } from "~/components/ferdigstill-oppgave-skjema/FerdigstillOppgaveSkjema";
+import { KopierUtviklerinformasjon } from "~/components/kopier-utviklerinformasjon/KopierUtviklerinformasjon";
 import { OppgaveEmneknagger } from "~/components/oppgave-emneknagger/OppgaveEmneknagger";
 import { OppgaveValgLeggTilbake } from "~/components/oppgave-valg/OppgaveValgLeggTilbake";
 import { VerdiMedTittel } from "~/components/verdi-med-tittel/VerdiMedTittel";
@@ -62,6 +63,8 @@ export function InnsendingInfo({ innsending }: IProps) {
       {innsending.vurdering && readonly && (
         <VerdiMedTittel visBorder={true} label={"Vurdering"} verdi={innsending.vurdering} />
       )}
+
+      <KopierUtviklerinformasjon oppgave={oppgave} />
 
       {!readonly && (
         <div className="mt-2 flex flex-col gap-2">
