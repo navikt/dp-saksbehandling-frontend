@@ -1,9 +1,9 @@
-import { BodyShort, CopyButton, Detail, Skeleton, Tag } from "@navikt/ds-react";
+import { BodyShort, Detail, Skeleton, Tag } from "@navikt/ds-react";
 import { differenceInCalendarDays } from "date-fns";
-import { useLocation } from "react-router";
 
 import { components as behandlingComponents } from "@/openapi/behandling-typer";
 import { components } from "@/openapi/saksbehandling-typer";
+import { KopierUtviklerinformasjon } from "~/components/kopier-utviklerinformasjon/KopierUtviklerinformasjon";
 import { VerdiMedTittel } from "~/components/verdi-med-tittel/VerdiMedTittel";
 import { useOppgave } from "~/hooks/useOppgave";
 import { formaterTilNorskDato } from "~/utils/dato.utils";
@@ -22,7 +22,6 @@ interface IProps {
 }
 
 export function OppgaveOversikt(props: IProps) {
-  const location = useLocation();
   const { oppgave } = useOppgave();
 
   const dagerIgjenTilUtsattDato = oppgave.utsattTilDato
@@ -50,13 +49,6 @@ export function OppgaveOversikt(props: IProps) {
   if (!oppgave) {
     return <Skeleton className="h-64 w-72" />;
   }
-
-  const utviklerinformasjon = {
-    oppgaveId: oppgave?.oppgaveId,
-    behandlingId: oppgave?.behandlingId,
-    saksbehandlerIdent: oppgave?.saksbehandler?.ident,
-    urlPath: location.pathname,
-  };
 
   return (
     <div className="flex flex-col gap-2">
@@ -198,14 +190,7 @@ export function OppgaveOversikt(props: IProps) {
           verdi={`${oppgave.beslutter.fornavn} ${oppgave.beslutter.etternavn}`}
         />
       )}
-      <div>
-        <CopyButton
-          size="xsmall"
-          copyText={JSON.stringify(utviklerinformasjon, null, 2)}
-          text="Kopier utviklerinformasjon"
-          activeText="Kopiert"
-        />
-      </div>
+      <KopierUtviklerinformasjon oppgave={oppgave} />
     </div>
   );
 }

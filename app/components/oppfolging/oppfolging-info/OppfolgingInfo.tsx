@@ -1,10 +1,10 @@
 import { ClockDashedIcon, ExternalLinkIcon, NewspaperIcon } from "@navikt/aksel-icons";
-import { BodyShort, Box, Button, CopyButton, Heading, Link, Tabs, Tooltip } from "@navikt/ds-react";
+import { BodyShort, Box, Button, Heading, Link, Tabs, Tooltip } from "@navikt/ds-react";
 import { useState } from "react";
-import { useLocation } from "react-router";
 
 import { components } from "@/openapi/saksbehandling-typer";
 import { FerdigstillOppgaveSkjema } from "~/components/ferdigstill-oppgave-skjema/FerdigstillOppgaveSkjema";
+import { KopierUtviklerinformasjon } from "~/components/kopier-utviklerinformasjon/KopierUtviklerinformasjon";
 import { NoteButton, NoteModal } from "~/components/note-button/NoteButton";
 import { OppgaveEmneknagger } from "~/components/oppgave-emneknagger/OppgaveEmneknagger";
 import { OppgaveHistorikk } from "~/components/oppgave-historikk/OppgaveHistorikk";
@@ -22,17 +22,9 @@ interface IProps {
 
 export function OppfolgingInfo({ oppfolging }: IProps) {
   const { oppgave, readonly, gyldigeOppgaveValg } = useOppgave();
-  const location = useLocation();
   const [visSkjema, setVisSkjema] = useState(false);
   const [medBehandling, setMedBehandling] = useState<boolean | undefined>(undefined);
   const [visHuskelapp, setVisHuskelapp] = useState(false);
-
-  const utviklerinformasjon = {
-    oppgaveId: oppgave?.oppgaveId,
-    behandlingId: oppgave?.behandlingId,
-    saksbehandlerIdent: oppgave?.saksbehandler?.ident,
-    urlPath: location.pathname,
-  };
 
   const [sidepanelTab, setSidepanelTab] = useState("oppgaveinformasjon");
 
@@ -188,14 +180,7 @@ export function OppfolgingInfo({ oppfolging }: IProps) {
               />
             )}
 
-            <div>
-              <CopyButton
-                size="xsmall"
-                copyText={JSON.stringify(utviklerinformasjon, null, 2)}
-                text="Kopier utviklerinformasjon"
-                activeText="Kopiert"
-              />
-            </div>
+            <KopierUtviklerinformasjon oppgave={oppgave} />
           </Box>
         </Tabs.Panel>
         <Tabs.Panel value="historikk">
