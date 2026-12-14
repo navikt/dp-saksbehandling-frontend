@@ -166,7 +166,6 @@ export async function hentSak(request: Request, sakId: string) {
       path: { sakId },
     },
   });
-  console.log(data, error, response);
 
   if (data) {
     return data;
