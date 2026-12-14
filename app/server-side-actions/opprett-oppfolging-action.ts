@@ -1,7 +1,9 @@
 import { parseFormData, validationError } from "@rvf/react-router";
 import { redirect } from "react-router";
 
+import { IAlert } from "~/context/alert-context";
 import { opprettOppfolging } from "~/models/saksbehandling.server";
+import { getSession } from "~/sessions";
 import { formaterTilBackendDato } from "~/utils/dato.utils";
 import { getErrorAlert } from "~/utils/error-response.utils";
 import { hentValideringForNyOppfolgingSkjema } from "~/utils/validering.util";
@@ -30,6 +32,14 @@ export async function opprettOppfolgingAction(request: Request, formData: FormDa
   const { data, error, response } = await opprettOppfolging(request, body);
 
   if (data) {
+    const successAlert: IAlert = {
+      variant: "success",
+      title: "Oppfølging opprettet ✅",
+    };
+
+    const session = await getSession(request.headers.get("Cookie"));
+    session.flash("alert", successAlert);
+
     return redirect(`/person/${personUuid}/oversikt`);
   }
 

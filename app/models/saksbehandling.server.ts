@@ -460,6 +460,20 @@ export async function hentPersonOversikt(request: Request, personId: string) {
   handleError(error, response, "Uhåndtert feil i hentPersonOversikt()");
 }
 
+export async function hentPersonSaker(request: Request, ident: string) {
+  const onBehalfOfToken = await getSaksbehandlingOboToken(request);
+  const { data, error, response } = await saksbehandlerClient.POST("/person/sak-liste", {
+    headers: getHeaders(onBehalfOfToken),
+    body: { ident },
+  });
+
+  if (data) {
+    return data;
+  }
+
+  handleError(error, response, "Uhåndtert feil i hentPersonSaker()");
+}
+
 export async function hentOppgaveIdForBehandling(request: Request, behandlingId: string) {
   const onBehalfOfToken = await getSaksbehandlingOboToken(request);
   return await saksbehandlerClient.GET("/behandling/{behandlingId}/oppgaveId", {

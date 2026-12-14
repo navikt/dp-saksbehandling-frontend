@@ -7,14 +7,14 @@ import { commitSession, getSession } from "~/sessions";
 import { getErrorAlert } from "~/utils/error-response.utils";
 import { hentValideringForFlyttKlageTilAnnenSak } from "~/utils/validering.util";
 
-export async function flyttBehandlingTilNySakAction(request: Request, formData: FormData) {
+export async function flyttKlageTilAnnenSakAction(request: Request, formData: FormData) {
   const validertSkjema = await parseFormData(formData, hentValideringForFlyttKlageTilAnnenSak());
 
   if (validertSkjema.error) {
     return validationError(validertSkjema.error);
   }
 
-  const { behandlingId, sakId } = validertSkjema.data;
+  const { behandlingId, sakId, personUuid } = validertSkjema.data;
   const { error, response } = await flyttKlageTilAnnenSak(request, behandlingId, sakId);
 
   if (error) {
@@ -29,7 +29,7 @@ export async function flyttBehandlingTilNySakAction(request: Request, formData: 
   const session = await getSession(request.headers.get("Cookie"));
   session.flash("alert", successAlert);
 
-  return redirect(`/behandling/${behandlingId}/klage`, {
+  return redirect(`/person/${personUuid}/oversikt`, {
     headers: {
       "Set-Cookie": await commitSession(session),
     },

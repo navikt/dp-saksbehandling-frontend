@@ -1,13 +1,11 @@
 import { Button, Heading } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
-import { ActionFunctionArgs, useActionData } from "react-router";
+import { ActionFunctionArgs } from "react-router";
 
 import { LoadingLink } from "~/components/loading-link/LoadingLink";
 import { NyOppfolgingFelter } from "~/components/ny-oppfolging-felter/NyOppfolgingFelter";
-import { useHandleAlertMessages } from "~/hooks/useHandleAlertMessages";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
 import { handleActions } from "~/server-side-actions/handle-actions";
-import { isAlert } from "~/utils/type-guards";
 import {
   GyldigOppfølgingÅrsak,
   hentValideringForNyOppfolgingSkjema,
@@ -18,10 +16,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function NyOppfolging() {
-  const { personOversikt, alert } = useTypedRouteLoaderData("routes/person.$personUuid");
-  const actionData = useActionData<typeof action>();
-  useHandleAlertMessages(isAlert(actionData) ? actionData : undefined);
-  useHandleAlertMessages(alert);
+  const { personOversikt } = useTypedRouteLoaderData("routes/person.$personUuid");
 
   const oppfolgingForm = useForm({
     schema: hentValideringForNyOppfolgingSkjema(),

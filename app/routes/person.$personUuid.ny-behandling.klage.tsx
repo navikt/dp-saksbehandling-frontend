@@ -1,9 +1,8 @@
 import { Button, DatePicker, Heading, TextField, useDatepicker } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
-import { ActionFunctionArgs, useActionData } from "react-router";
+import { ActionFunctionArgs } from "react-router";
 
 import { LoadingLink } from "~/components/loading-link/LoadingLink";
-import { useHandleAlertMessages } from "~/hooks/useHandleAlertMessages";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
 import { handleActions } from "~/server-side-actions/handle-actions";
 import {
@@ -11,7 +10,6 @@ import {
   formaterTilNorskDato,
   minGyldigFraOgMedDato,
 } from "~/utils/dato.utils";
-import { isAlert } from "~/utils/type-guards";
 import { hentValideringForNyKlageSkjema } from "~/utils/validering.util";
 
 export async function action({ request, params }: ActionFunctionArgs) {
@@ -19,10 +17,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function Oppgave() {
-  const { personOversikt, alert } = useTypedRouteLoaderData("routes/person.$personUuid");
-  const actionData = useActionData<typeof action>();
-  useHandleAlertMessages(isAlert(actionData) ? actionData : undefined);
-  useHandleAlertMessages(alert);
+  const { personOversikt } = useTypedRouteLoaderData("routes/person.$personUuid");
 
   const klageForm = useForm({
     schema: hentValideringForNyKlageSkjema(),

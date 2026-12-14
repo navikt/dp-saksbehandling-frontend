@@ -23,10 +23,10 @@ function KlageOppgaveMeny({ klage }: IProps) {
   const relevanteOppgaveValg = gyldigeOppgaveValg.filter((valg) =>
     [
       "legg-tilbake-oppgave",
+      "flytt-klage-til-annen-sak",
       "utsett-oppgave",
       "avbryt-klage",
       "ferdigstill-klage",
-      "flytt-klage-til-annen-sak",
     ].includes(valg),
   );
 
@@ -68,6 +68,16 @@ function renderOppgaveValg(
         <OppgaveValgLeggTilbake
           key={valg}
           oppgave={oppgave}
+          buttonVariant={"tertiary"}
+          buttonSize={"small"}
+        />
+      );
+
+    case "flytt-klage-til-annen-sak":
+      return (
+        <OppgaveValgFlyttKlageTilAnnenSak
+          key={valg}
+          klage={klage}
           buttonVariant={"tertiary"}
           buttonSize={"small"}
         />
@@ -118,15 +128,5 @@ function renderOppgaveValg(
         />
       );
     }
-
-    case "flytt-klage-til-annen-sak":
-      return (
-        <OppgaveValgFlyttKlageTilAnnenSak
-          key={valg}
-          behandlingId={klage.behandlingId}
-          buttonVariant={"tertiary"}
-          buttonSize={"small"}
-        />
-      );
   }
 }
