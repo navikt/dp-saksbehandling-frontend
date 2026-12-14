@@ -7,15 +7,11 @@ import { ListeOppgaveMeny } from "~/components/liste-oppgave-meny/ListeOppgaveMe
 import { NoteButton, NoteModal } from "~/components/note-button/NoteButton";
 import {
   renderOppgaveArsakTags,
-  renderTags,
+  renderOppgaveUtlostAv,
   tagsInCategory,
 } from "~/components/oppgave-table/oppgave-table.utils";
 import { formaterTilNorskDato } from "~/utils/dato.utils";
-import {
-  hentFargevariantForSøknadsresultat,
-  hentOppgaveTilstandTekst,
-  hentUtløstAvTekstForVisning,
-} from "~/utils/tekst.utils";
+import { hentFargevariantForSøknadsresultat, hentOppgaveTilstandTekst } from "~/utils/tekst.utils";
 
 import type { components as behandlingComponents } from "../../../openapi/behandling-typer";
 import type { components } from "../../../openapi/saksbehandling-typer";
@@ -96,12 +92,7 @@ export function SakOppgaveTable({
                 </Detail>
               );
             case "utlostAv":
-              return (
-                <Detail className="flex items-center gap-2">
-                  {hentUtløstAvTekstForVisning(oppgave.utlostAv, true)}
-                  {renderTags(tagsInCategory(oppgave, "GJENOPPTAK"), () => "neutral")}
-                </Detail>
-              );
+              return renderOppgaveUtlostAv(oppgave);
             case "rettighet":
               return (
                 <Detail>

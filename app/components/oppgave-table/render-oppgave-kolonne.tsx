@@ -5,19 +5,15 @@ import type { ReactNode } from "react";
 import { ListeOppgaveMeny } from "~/components/liste-oppgave-meny/ListeOppgaveMeny";
 import { NoteButton } from "~/components/note-button/NoteButton";
 import {
-  formaterMeldeperiodeTag,
   renderOppgaveArsakTags,
+  renderOppgaveUtlostAv,
   renderTags,
   tagsInCategory,
 } from "~/components/oppgave-table/oppgave-table.utils";
 import { formaterTilNorskDato } from "~/utils/dato.utils";
 import { formaterTallMedTusenSeperator } from "~/utils/number.utils";
 import { maskerVerdi } from "~/utils/skjul-sensitiv-opplysning";
-import {
-  hentFargevariantForSøknadsresultat,
-  hentOppgaveTilstandTekst,
-  hentUtløstAvTekstForVisning,
-} from "~/utils/tekst.utils";
+import { hentFargevariantForSøknadsresultat, hentOppgaveTilstandTekst } from "~/utils/tekst.utils";
 
 import type { components } from "../../../openapi/saksbehandling-typer";
 
@@ -54,20 +50,7 @@ export function renderOppgaveKolonne(
         </Detail>
       );
     case "utlostAv":
-      return (
-        <Detail as={detailAs} className="flex items-center gap-2">
-          {hentUtløstAvTekstForVisning(oppgave.utlostAv, true)}
-          {renderTags(
-            tagsInCategory(oppgave, "MELDEPERIODE").map((tag) => ({
-              ...tag,
-              visningsnavn: formaterMeldeperiodeTag(tag.visningsnavn),
-            })),
-            () => "neutral",
-            isLoading,
-          )}
-          {renderTags(tagsInCategory(oppgave, "GJENOPPTAK"), () => "neutral", isLoading)}
-        </Detail>
-      );
+      return renderOppgaveUtlostAv(oppgave, isLoading);
     case "rettighet":
       return (
         <Detail as={detailAs}>

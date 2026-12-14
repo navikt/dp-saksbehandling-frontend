@@ -4,14 +4,17 @@ import { addDays, isValid, parseISO } from "date-fns";
 
 import { logger } from "~/utils/logger.utils";
 import { formaterPeriodeMedUke } from "~/utils/opplysning.utils";
-import { hentFargevariantForUdefinertEmneknagg } from "~/utils/tekst.utils";
+import {
+  hentFargevariantForUdefinertEmneknagg,
+  hentUtløstAvTekstForVisning,
+} from "~/utils/tekst.utils";
 
 import type { components } from "../../../openapi/saksbehandling-typer";
 
 type Oppgave = components["schemas"]["OppgaveOversikt"];
 type Emneknagg = Oppgave["emneknagger"][number];
 
-export function formaterMeldeperiodeTag(visningsnavn: string) {
+function formaterMeldeperiodeTag(visningsnavn: string) {
   const dato = /^Meldeperiode\((\d{4}-\d{2}-\d{2})\)$/.exec(visningsnavn)?.[1];
   const start = dato ? parseISO(dato) : undefined;
 
@@ -47,6 +50,23 @@ export function renderTags(
 
 export function tagsInCategory(oppgave: Oppgave, kategori: string) {
   return oppgave.emneknagger.filter((tag) => tag.kategori === kategori);
+}
+
+export function renderOppgaveUtlostAv(oppgave: Oppgave, isLoading = false) {
+  return (
+    <Detail as={isLoading ? Skeleton : "p"} className="flex items-center gap-2">
+      {hentUtløstAvTekstForVisning(oppgave.utlostAv, true)}
+      {renderTags(
+        tagsInCategory(oppgave, "MELDEPERIODE").map((tag) => ({
+          ...tag,
+          visningsnavn: formaterMeldeperiodeTag(tag.visningsnavn),
+        })),
+        () => "neutral",
+        isLoading,
+      )}
+      {renderTags(tagsInCategory(oppgave, "GJENOPPTAK"), () => "neutral", isLoading)}
+    </Detail>
+  );
 }
 
 export function renderOppgaveArsakTags(oppgave: Oppgave, isLoading = false) {
