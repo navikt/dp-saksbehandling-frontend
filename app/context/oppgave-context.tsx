@@ -133,7 +133,11 @@ function hentGyldigeDagpengerRettOppgaveValg(
     handlinger.push("legg-tilbake-oppgave");
   }
 
-  if (oppgave.tilstand !== "FERDIG_BEHANDLET" && oppgave.tilstand !== "AVBRUTT") {
+  if (
+    oppgave.tilstand !== "FERDIG_BEHANDLET" &&
+    oppgave.tilstand !== "AVBRUTT" &&
+    erSaksbehandler
+  ) {
     handlinger.push("rekjor-behandling");
   }
 
