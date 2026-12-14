@@ -4,6 +4,7 @@ import { ActionMenu, Button } from "@navikt/ds-react";
 import { OppgaveValgAvbrytKlage } from "~/components/oppgave-valg/OppgaveValgAvbrytKlage";
 import { OppgaveValgFerdigstillBehandlingKlage } from "~/components/oppgave-valg/OppgaveValgFerdigstillBehandlingKlage";
 import { OppgaveValgFerdigstillKlage } from "~/components/oppgave-valg/OppgaveValgFerdigstillKlage";
+import { OppgaveValgFlyttKlageTilAnnenSak } from "~/components/oppgave-valg/OppgaveValgFlyttKlageTilAnnenSak";
 import { OppgaveValgLeggTilbake } from "~/components/oppgave-valg/OppgaveValgLeggTilbake";
 import { OppgaveValgSettPåVent } from "~/components/oppgave-valg/OppgaveValgSettPåVent";
 import { IGyldigeOppgaveHandlinger } from "~/context/oppgave-context";
@@ -20,7 +21,13 @@ function KlageOppgaveMeny({ klage }: IProps) {
   const { gyldigeOppgaveValg, oppgave } = useOppgave();
 
   const relevanteOppgaveValg = gyldigeOppgaveValg.filter((valg) =>
-    ["legg-tilbake-oppgave", "utsett-oppgave", "avbryt-klage", "ferdigstill-klage"].includes(valg),
+    [
+      "legg-tilbake-oppgave",
+      "flytt-klage-til-annen-sak",
+      "utsett-oppgave",
+      "avbryt-klage",
+      "ferdigstill-klage",
+    ].includes(valg),
   );
 
   return (
@@ -61,6 +68,16 @@ function renderOppgaveValg(
         <OppgaveValgLeggTilbake
           key={valg}
           oppgave={oppgave}
+          buttonVariant={"tertiary"}
+          buttonSize={"small"}
+        />
+      );
+
+    case "flytt-klage-til-annen-sak":
+      return (
+        <OppgaveValgFlyttKlageTilAnnenSak
+          key={valg}
+          klage={klage}
           buttonVariant={"tertiary"}
           buttonSize={"small"}
         />

@@ -646,3 +646,12 @@ export function hentValideringForFlyttBehandlingTilNySak() {
     personUuid: z.string().min(1, "Det mangler personUuid i skjema"),
   });
 }
+
+export function hentValideringForFlyttKlageTilAnnenSak() {
+  return z.object({
+    _action: z.literal("flytt-klage-til-annen-sak"),
+    sakId: z.string().min(1, "Det mangler sakId i skjema"),
+    behandlingId: z.string().min(1, "Det mangler behandlingId i skjema"),
+    personUuid: z.string().min(1, "Det mangler personId i skjema"),
+  });
+}

@@ -1,3 +1,4 @@
+import { FolderFileIcon } from "@navikt/aksel-icons";
 import { Button, ButtonProps } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
 import { useLocation } from "react-router";
@@ -44,6 +45,7 @@ export function OppgaveValgFlyttBehandlingTilNySak({
         variant={buttonVariant ? buttonVariant : "tertiary-neutral"}
         onClick={() => flyttBehandlingTilNySakForm.submit()}
         disabled={readOnly ? readOnly : false}
+        icon={<FolderFileIcon aria-hidden />}
         loading={flyttBehandlingTilNySakForm.formState.isSubmitting}
         className={className ? className : "aksel--font-regular aksel--full-bredde"}
       >

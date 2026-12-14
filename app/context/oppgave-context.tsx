@@ -31,6 +31,7 @@ export type IGyldigeOppgaveHandlinger =
   | "behandle-oppgave"
   | "kontroller-oppgave"
   | "se-oppgave"
+  | "flytt-klage-til-annen-sak"
   | "avbryt-klage"
   | "send-til-kontroll"
   | "ferdigstill-klage"
@@ -177,7 +178,12 @@ function hentGyldigeKlageOppgaveValg(
   }
 
   if (oppgave.tilstand === "UNDER_BEHANDLING" && erSaksbehandler) {
-    handlinger.push("utsett-oppgave", "avbryt-klage", "ferdigstill-klage");
+    handlinger.push(
+      "flytt-klage-til-annen-sak",
+      "utsett-oppgave",
+      "avbryt-klage",
+      "ferdigstill-klage",
+    );
   }
 
   return handlinger;
