@@ -221,14 +221,14 @@ importers:
         specifier: 6.0.9
         version: 6.0.9(@types/react@19.3.3)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.0.0)(jsdom@31.0.1)(msw@3.0.10(@types/node@26.0.0)(graphql@17.1.0)(supports-color@5.5.0)(typescript@6.0.3)(vite@8.4.1(@types/node@26.0.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.1(@types/node@26.0.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
       '@portabletext/editor':
-        specifier: 8.2.17
-        version: 8.2.17(@types/react@19.3.3)(react@19.3.1)
+        specifier: 8.3.0
+        version: 8.3.0(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/keyboard-shortcuts':
         specifier: 3.0.2
         version: 3.0.2
       '@portabletext/plugin-list-index':
         specifier: ^2.0.30
-        version: 2.0.30(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
+        version: 2.0.30(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
       '@portabletext/react':
         specifier: 8.0.2
         version: 8.0.2(react@19.3.1)
@@ -237,7 +237,7 @@ importers:
         version: 6.0.0
       '@portabletext/toolbar':
         specifier: 9.0.31
-        version: 9.0.31(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+        version: 9.0.31(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
       '@react-router/node':
         specifier: 8.3.0
         version: 8.3.0(react-router@8.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
@@ -2268,8 +2268,8 @@ packages:
     resolution: {integrity: sha512-TIR0gnG5nTBuxmKSU5n328Aebhe/xXt0lF+Rw29El8LeD49acoCUjNEPULlebghxo3ToWCSkJM6De4pU2Vbgyg==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/editor@8.2.17':
-    resolution: {integrity: sha512-Cp3ylvj9sOmk57LDkeDR3+oXZb3r/O6EWi8V/zpWN3LAv0fiBK1dg4BCjHqZAxNQjfs9FwnQoKz04YPHBqhZtQ==}
+  '@portabletext/editor@8.3.0':
+    resolution: {integrity: sha512-SInacsp3kixjKl35fHNasJiUXtBFpp1wvnEPT3uMTM8wwf9FgMenrIePtSnppXnxMqOPguV7dSYfX86E/xkc7g==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19.3.1
@@ -8396,7 +8396,7 @@ snapshots:
       - '@types/react'
       - vitest
 
-  '@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1)':
+  '@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@portabletext/html': 2.0.4
       '@portabletext/keyboard-shortcuts': 3.0.2
@@ -8424,9 +8424,9 @@ snapshots:
     dependencies:
       '@sanity/diff-match-patch': 3.2.1
 
-  '@portabletext/plugin-list-index@2.0.30(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
+  '@portabletext/plugin-list-index@2.0.30(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@portabletext/editor': 8.2.17(@types/react@19.3.3)(react@19.3.1)
+      '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
 
   '@portabletext/react@8.0.2(react@19.3.1)':
@@ -8455,9 +8455,9 @@ snapshots:
       '@portabletext/toolkit': 6.0.0
       '@portabletext/types': 4.0.2
 
-  '@portabletext/toolbar@9.0.31(@portabletext/editor@8.2.17(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
+  '@portabletext/toolbar@9.0.31(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@portabletext/editor': 8.2.17(@types/react@19.3.3)(react@19.3.1)
+      '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/keyboard-shortcuts': 3.0.2
       '@xstate/react': 6.1.0(@types/react@19.3.3)(react@19.3.1)(xstate@5.32.6)
       react: 19.3.1
