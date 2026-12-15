@@ -115,7 +115,7 @@ export function NoteModal({ onClose, noteKey }: NoteModalProps) {
   const [localColor, setLocalColor] = useState(color || "meta-lime");
 
   const form = useForm({
-    schema: z.object({ note: z.string().max(124, "Max 124 tegn.") }),
+    schema: z.object({ note: z.string().max(248, "Max 248 tegn.") }),
     defaultValues: { note: note || "" },
     handleSubmit: (values) => {
       updateNote(values.note, localColor);
