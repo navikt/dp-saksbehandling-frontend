@@ -92,8 +92,7 @@ export function useLeggTilbakeOppgaveMutation() {
       await queryClient.invalidateQueries({ queryKey: ["oppgaver"] });
       addAlert({
         variant: "success",
-        title: "Oppgave lagt tilbake",
-        body: "Oppgaven er nå lagt tilbake til saksbehandler.",
+        title: "Oppgave lagt tilbake i køen 📥",
       });
     },
   });
