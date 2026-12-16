@@ -62,7 +62,6 @@ export function OpplysningerTidslinje(props: IProps) {
   const { opplysningId } = useParams();
   const [searchParams] = useSearchParams();
   const valgtOpplysningId = searchParams.get("opplysning") ?? opplysningId;
-
   const opplysningerSomSkalVises = props.visAllePerioder
     ? props.opplysninger
     : props.opplysninger.filter((opplysning) =>
@@ -72,8 +71,9 @@ export function OpplysningerTidslinje(props: IProps) {
   if (opplysningerSomSkalVises.length === 0) {
     return (
       <InlineMessage status="warning">
-        Ingen opplysninger i denne behandlingen. Trykk på &#34;Vis arvede opplysninger&#34; for å se
-        opplysninger fra tidligere behandlinger
+        Ingen opplysninger i denne behandlingen.
+        {!visArvedeOpplysninger &&
+          " Trykk på 'Vis arvede opplysninger' for å se opplysninger fra tidligere  behandlinger"}
       </InlineMessage>
     );
   }
