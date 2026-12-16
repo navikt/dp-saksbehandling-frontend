@@ -130,7 +130,7 @@
   },
   "optionalDependencies": {
     "@esbuild/linux-x64": "0.28.2",
-    "@rollup/rollup-linux-x64-musl": "4.70.0"
+    "@rollup/rollup-linux-x64-musl": "4.70.1"
   },
   "engines": {
     "node": "26"
