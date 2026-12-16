@@ -236,8 +236,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       '@portabletext/toolbar':
-        specifier: 9.0.31
-        version: 9.0.31(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+        specifier: 9.0.32
+        version: 9.0.32(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
       '@react-router/node':
         specifier: 8.3.0
         version: 8.3.0(react-router@8.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
@@ -2449,11 +2449,11 @@ packages:
     resolution: {integrity: sha512-kMqr55pJDBsIyOHLeVccFMFfJxSdozS+A1TeYhiihIinSDhb6ibUxpQIpg0B1n54vZJJW8rDs+QayP3vQqLKUg==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/toolbar@9.0.31':
-    resolution: {integrity: sha512-Kz5TG6VC5BqyElipVQzM5Y71QX7R8D21K2jQvPip8KUhu56vFS2ao3JsQMbWvuZuByq1BDEku1z5BZYzfDbTNg==}
+  '@portabletext/toolbar@9.0.32':
+    resolution: {integrity: sha512-tBfHfE3+yGVH8AaZflV8HyKU/JDcZ06PWhuvNbBasqVUIuFbgJfW8DxfMda7gFPurqoysEHcyfqZE/WbdbGKTg==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@portabletext/editor': ^8.2.17
+      '@portabletext/editor': ^8.3.0
       react: ^19.3.1
 
   '@portabletext/toolkit@6.0.0':
@@ -8713,7 +8713,7 @@ snapshots:
       '@portabletext/toolkit': 6.0.0
       '@portabletext/types': 4.0.2
 
-  '@portabletext/toolbar@9.0.31(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
+  '@portabletext/toolbar@9.0.32(@portabletext/editor@8.3.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/keyboard-shortcuts': 3.0.2
