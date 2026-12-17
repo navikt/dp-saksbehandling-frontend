@@ -105,9 +105,9 @@ export function OppgaveReturnerTilSaksbehandler() {
             {...returnerTilSaksbehandlerForm.getInputProps("årsak")}
             size="small"
             error={returnerTilSaksbehandlerForm.field("årsak").error()}
-            label="Velg årsak"
+            label="Velg returårsak"
           >
-            <option value="">Velg årsak</option>
+            <option value="">Velg returårsak</option>
             {oppgave.lovligeEndringer.returnerTilSaksbehandlingAarsaker.map((årsak) => (
               <option key={årsak} value={årsak}>
                 {hentTekstForReturnerTilSaksbehandlerÅrsak(årsak)}
