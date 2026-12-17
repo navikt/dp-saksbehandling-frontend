@@ -21,17 +21,32 @@ export function hentTekstForReturnerTilSaksbehandlerÅrsak(
   årsak: saksbehandlingComponents["schemas"]["ReturnerTilSaksbehandlingAarsak"],
 ): string {
   switch (årsak) {
-    case "FEIL_UTFALL":
-      return "Feil utfall";
-    case "FEIL_HJEMMEL":
-      return "Feil hjemmel";
-    case "HAR_MANGLER":
-      return "Har mangler";
-    case "ANNET":
-      return "Annet";
+    case "PRØVINGSDATO":
+      return "Prøvingsdato";
+    case "FASTSATT_VANLIG_ARBEIDSTID":
+      return "Fastsatt vanlig arbeidstid";
+    case "SANKSJONSVURDERING":
+      return "Sanksjonsvurdering";
+    case "IKKE_REGISTRERT_SOM_ARBEIDSSØKER":
+      return "Ikke registrert som arbeidssøker";
+    case "IKKE_OPPRETTHOLDT_MELDEPLIKT":
+      return "Ikke opprettholdt meldeplikt";
+    case "LOVVALGSVURDERING":
+      return "Lovvalgsvurdering";
+    case "VURDERING_AV_REGISTRERTE_MELDEKORT":
+      return "Vurdering av registrerte meldekort";
     case "FEIL_BRUK_AV_FAGSYSTEM":
       return "Feil bruk av fagsystem";
-
+    case "MANGLENDE_BEGRUNNET_AVKLARING":
+      return "Manglende begrunnelse av avklaringer";
+    case "MANGEL_ELLER_UKORREKT_TEKST":
+      return "Mangler i tekst / ukorrekt tekst";
+    case "FEIL_UTFALL":
+      return "Feil utfall";
+    case "AVVIK_I_HJEMMEL_RIKTIG_UTFALL":
+      return "Avvik i hjemmel, men riktig utfall";
+    case "ANNET":
+      return "Annet";
     default:
       return årsak;
   }

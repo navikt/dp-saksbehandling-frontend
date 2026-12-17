@@ -2008,6 +2008,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Hent liste over saker basert på en persons ident */
         post: {
             parameters: {
                 query?: never;
@@ -2729,7 +2730,7 @@ export interface components {
             aarsak: components["schemas"]["ReturnerTilSaksbehandlingAarsak"];
         };
         /** @enum {string} */
-        ReturnerTilSaksbehandlingAarsak: "FEIL_UTFALL" | "FEIL_HJEMMEL" | "HAR_MANGLER" | "FEIL_BRUK_AV_FAGSYSTEM" | "ANNET";
+        ReturnerTilSaksbehandlingAarsak: "PRØVINGSDATO" | "FASTSATT_VANLIG_ARBEIDSTID" | "SANKSJONSVURDERING" | "IKKE_REGISTRERT_SOM_ARBEIDSSØKER" | "IKKE_OPPRETTHOLDT_MELDEPLIKT" | "LOVVALGSVURDERING" | "VURDERING_AV_REGISTRERTE_MELDEKORT" | "FEIL_BRUK_AV_FAGSYSTEM" | "MANGLENDE_BEGRUNNET_AVKLARING" | "MANGEL_ELLER_UKORREKT_TEKST" | "FEIL_UTFALL" | "AVVIK_I_HJEMMEL_RIKTIG_UTFALL" | "ANNET";
         Kvalitetskontroll: {
             aarsak: components["schemas"]["KvalitetskontrollAarsak"];
         };
