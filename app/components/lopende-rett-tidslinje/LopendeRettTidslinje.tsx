@@ -25,11 +25,11 @@ export function LopendeRettTidslinje() {
     <Box padding="space-16">
       {!opplysning?.perioder.length ? (
         <InlineMessage status="info">
-          Ingen perioder for løpende rett på dagpenger i denne behandlingen.
+          Ingen perioder for løpende rett til dagpenger i denne behandlingen.
         </InlineMessage>
       ) : (
         <Timeline
-          aria-label="Løpende rett på dagpenger"
+          aria-label="Løpende rett til dagpenger"
           className="aksel--compact"
           startDate={
             førstePeriode?.gyldigFraOgMed

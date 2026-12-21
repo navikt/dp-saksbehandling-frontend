@@ -1,6 +1,13 @@
-import { Button, DatePicker, Heading, TextField, useDatepicker } from "@navikt/ds-react";
+import {
+  Button,
+  DatePicker,
+  Heading,
+  InlineMessage,
+  TextField,
+  useDatepicker,
+} from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
-import { isSameDay } from "date-fns";
+import { differenceInCalendarDays, isSameDay, parseISO } from "date-fns";
 
 import { useBehandling } from "~/hooks/useBehandling";
 import { useOppgave } from "~/hooks/useOppgave";
@@ -42,7 +49,7 @@ export function PrøvingsdatoInput() {
     },
   });
 
-  const periodeDato = new Date(prøvingsdatoOpplysningPeriode.verdi.verdi);
+  const periodeDato = parseISO(prøvingsdatoOpplysningPeriode.verdi.verdi);
   const { selectedDay, datepickerProps, inputProps } = useDatepicker({
     defaultSelected: periodeDato,
     onDateChange: (date) => {
@@ -59,6 +66,8 @@ export function PrøvingsdatoInput() {
     toDate: maxGyldigTilOgMedDato(),
   });
 
+  const dagerFramITid = selectedDay ? differenceInCalendarDays(selectedDay, new Date()) : null;
+
   return (
     <div className={"card p-4"}>
       <Heading size={"small"}>Prøvingsdato</Heading>
@@ -74,6 +83,14 @@ export function PrøvingsdatoInput() {
           size={"small"}
         />
       </DatePicker>
+
+      <div aria-live="polite">
+        {dagerFramITid !== null && dagerFramITid > 14 && (
+          <InlineMessage status="warning" size="small">
+            Prøvingsdato er {dagerFramITid} dager fram i tid
+          </InlineMessage>
+        )}
+      </div>
 
       {selectedDay && !isSameDay(selectedDay, periodeDato) && (
         <>

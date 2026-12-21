@@ -27,7 +27,7 @@ export function GjeldendeVedtak({ status }: IProps) {
         <>
           <VerdiMedTittel
             visBorder={false}
-            label={"Har rett på dagpenger"}
+            label={"Har rett til dagpenger"}
             verdi={
               status.harLøpendeRett ? (
                 <div>
