@@ -7787,7 +7787,7 @@ export const behandling019a492daa067c8b841a3378bce87b27: components["schemas"]["
     },
     {
       opplysningTypeId: "01990a09-0eab-7957-b88f-14484a50e194",
-      navn: "Har løpende rett på dagpenger",
+      navn: "Har løpende rett til dagpenger",
       datatype: "boolsk",
       perioder: [
         {
