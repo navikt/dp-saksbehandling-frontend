@@ -12,6 +12,7 @@ import { add, sub } from "date-fns";
 import { Link as RouterLink } from "react-router";
 
 import { components } from "@/openapi/behandling-typer";
+import { renderIkkeVurdertePerioder } from "~/components/ikke-vurdert-perioder/renderIkkeVurdertePerioder";
 import { formaterTilNorskDato } from "~/utils/dato.utils";
 import { formaterOpplysningVerdi } from "~/utils/opplysning.utils";
 
@@ -76,6 +77,12 @@ export function renderOpplysningRad({
           {formaterOpplysningVerdi(periode.verdi)}
         </Timeline.Period>
       ))}
+
+      {renderIkkeVurdertePerioder({
+        perioder: opplysning.perioder,
+        startGrense: sub(new Date(), { years: 1 }),
+        sluttGrense: add(new Date(), { years: 1 }),
+      })}
     </Timeline.Row>
   );
 }
@@ -164,6 +171,12 @@ export function renderVilkårRad({
           </div>
         </Timeline.Period>
       ))}
+
+      {renderIkkeVurdertePerioder({
+        perioder: hovedOpplysning.perioder,
+        startGrense: sub(new Date(), { years: 1 }),
+        sluttGrense: add(new Date(), { years: 1 }),
+      })}
     </Timeline.Row>
   );
 }

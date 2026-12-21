@@ -1,6 +1,7 @@
 import { BodyShort, Box, Detail, HStack, InlineMessage, Timeline } from "@navikt/ds-react";
 import { addDays, addWeeks, subDays } from "date-fns";
 
+import { renderIkkeVurdertePerioder } from "~/components/ikke-vurdert-perioder/renderIkkeVurdertePerioder";
 import {
   hentFargeForOpplysningPeriode,
   hentIkonForOpplysningPeriode,
@@ -84,6 +85,8 @@ export function LopendeRettTidslinje() {
                 </HStack>
               </Timeline.Period>
             ))}
+
+            {renderIkkeVurdertePerioder({ perioder: opplysning.perioder })}
           </Timeline.Row>
         </Timeline>
       )}
