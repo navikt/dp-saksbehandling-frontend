@@ -394,17 +394,13 @@ export async function lagreArbeidsnotat(
 ) {
   const onBehalfOfToken = await getSaksbehandlingOboToken(request);
 
-  let ret = await saksbehandlerClient.PUT("/oppgave/{oppgaveId}/arbeidsnotat", {
+  return await saksbehandlerClient.PUT("/oppgave/{oppgaveId}/arbeidsnotat", {
     headers: getHeaders(onBehalfOfToken),
     body: { forventetVersjon, tekst: arbeidsnotat },
     params: {
       path: { oppgaveId },
     },
   });
-
-  console.log("lagreArbeidsnotat", ret);
-  
-  return ret;
 }
 
 export async function lagreMeldingOmVedtak(
