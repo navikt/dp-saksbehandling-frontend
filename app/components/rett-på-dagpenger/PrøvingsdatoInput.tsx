@@ -13,7 +13,6 @@ import { useState } from "react";
 import { useBehandling } from "~/hooks/useBehandling";
 import { useOppgave } from "~/hooks/useOppgave";
 import {
-  erNorskHelligdag,
   formaterTilNorskDato,
   maxGyldigTilOgMedDato,
   minGyldigFraOgMedDato,
@@ -28,7 +27,7 @@ import {
 export function PrøvingsdatoInput() {
   const { readonly } = useOppgave();
   const { behandling, prøvingsdatoOpplysning } = useBehandling();
-  const [valgteRødDag, settValgteRødDag] = useState(false);
+  const [valgteHelgedag, settValgteHelgedag] = useState(false);
   const prøvingsdatoOpplysningPeriode = prøvingsdatoOpplysning?.perioder.at(-1);
 
   if (
@@ -59,8 +58,7 @@ export function PrøvingsdatoInput() {
   const { selectedDay, datepickerProps, inputProps } = useDatepicker({
     defaultSelected: periodeDato,
     disableWeekends: true,
-    disabled: [erNorskHelligdag],
-    onValidate: ({ isDisabled, isWeekend }) => settValgteRødDag(isDisabled || isWeekend),
+    onValidate: ({ isWeekend }) => settValgteHelgedag(isWeekend),
     onDateChange: (date) => {
       if (date) {
         const dato = formaterTilNorskDato(date);
@@ -87,7 +85,7 @@ export function PrøvingsdatoInput() {
           readOnly={readonly}
           form={prøvingsdatoSkjema.field("verdi").getInputProps().form}
           name={prøvingsdatoSkjema.field("verdi").getInputProps().name}
-          error={valgteRødDag ? UGYLDIG_PRØVINGSDATO : prøvingsdatoSkjema.field("verdi").error()}
+          error={valgteHelgedag ? UGYLDIG_PRØVINGSDATO : prøvingsdatoSkjema.field("verdi").error()}
           label="Vurder retten fra"
           size={"small"}
         />
