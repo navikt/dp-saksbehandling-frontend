@@ -43,6 +43,7 @@ export default function Vilkårsvurderinger() {
           <section key={opplysning.opplysningTypeId} className="flex flex-col gap-4">
             {regelsett.id === "MTEzODE3NjI5" && (
               <EndreBeregningsregelModal
+                innrykk="space-44"
                 behandlingId={behandling.behandlingId}
                 opplysninger={behandling.opplysninger.filter(
                   (opplysning) =>

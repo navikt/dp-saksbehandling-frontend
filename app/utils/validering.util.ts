@@ -109,7 +109,7 @@ export function hentValideringForSlettPeriode() {
   });
 }
 
-function hentValideringForOpplysningVerdi(datatype: components["schemas"]["DataType"]) {
+export function hentValideringForOpplysningVerdi(datatype: components["schemas"]["DataType"]) {
   switch (datatype) {
     case "heltall":
       return z

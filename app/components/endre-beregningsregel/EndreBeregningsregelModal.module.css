@@ -1,0 +1,54 @@
+@media (forced-colors: none) {
+  .julegave {
+    --gaveband: #f6c453;
+
+    position: relative;
+    padding-inline-start: var(--ax-space-36);
+    background-image:
+      linear-gradient(var(--gaveband), var(--gaveband)),
+      linear-gradient(var(--gaveband), var(--gaveband));
+    background-repeat: no-repeat;
+    background-position:
+      var(--ax-space-16) center,
+      center;
+    background-size:
+      var(--ax-space-8) 100%,
+      100% var(--ax-space-4);
+  }
+
+  .julegave::before,
+  .julegave::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(-1 * var(--ax-space-8));
+    inline-size: var(--ax-space-16);
+    block-size: var(--ax-space-12);
+    border: 3px solid var(--gaveband);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .julegave::before {
+    inset-inline-start: var(--ax-space-6);
+    rotate: 28deg;
+  }
+
+  .julegave::after {
+    inset-inline-start: var(--ax-space-16);
+    rotate: -28deg;
+  }
+
+  .gavelapp {
+    padding-inline: var(--ax-space-4);
+    border-radius: var(--ax-radius-4);
+    background-color: var(--ax-bg-strong);
+  }
+
+  .julegave:hover .gavelapp {
+    background-color: var(--ax-bg-strong-hover);
+  }
+
+  .julegave:active .gavelapp {
+    background-color: var(--ax-bg-strong-pressed);
+  }
+}

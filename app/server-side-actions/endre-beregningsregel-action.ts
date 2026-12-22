@@ -3,6 +3,7 @@ import { parseFormData, validationError } from "@rvf/react-router";
 import { IAlert } from "~/context/alert-context";
 import { lagreOpplysning } from "~/models/behandling.server";
 import {
+  BEREGNET_ARBEIDSTID_OPPLYSNINGSTYPE_ID,
   BEREGNINGSREGEL_OPPLYSNINGER,
   endreBeregningsregelSkjema,
 } from "~/utils/beregningsregel.utils";
@@ -15,15 +16,26 @@ export async function endreBeregningsregelAction(request: Request, formData: For
     return validationError(validertSkjema.error);
   }
 
-  const { behandlingId, beregningsregel, begrunnelse, gyldigFraOgMed } = validertSkjema.data;
+  const { behandlingId, beregningsregel, arbeidstid, begrunnelse, gyldigFraOgMed } =
+    validertSkjema.data;
   const fraOgMed = gyldigFraOgMed ? formaterTilBackendDato(gyldigFraOgMed) : undefined;
+  const endringer = [
+    ...BEREGNINGSREGEL_OPPLYSNINGER.map((opplysningTypeId) => ({
+      opplysningTypeId,
+      verdi: opplysningTypeId === beregningsregel ? "true" : "false",
+    })),
+    {
+      opplysningTypeId: BEREGNET_ARBEIDSTID_OPPLYSNINGSTYPE_ID,
+      verdi: arbeidstid.replace(",", "."),
+    },
+  ];
 
-  for (const opplysningTypeId of BEREGNINGSREGEL_OPPLYSNINGER) {
+  for (const { opplysningTypeId, verdi } of endringer) {
     const { data, error } = await lagreOpplysning(
       request,
       behandlingId,
       opplysningTypeId,
-      opplysningTypeId === beregningsregel ? "true" : "false",
+      verdi,
       begrunnelse,
       fraOgMed,
     );
@@ -33,11 +45,11 @@ export async function endreBeregningsregelAction(request: Request, formData: For
       return {
         ...alert,
         variant: "error",
-        title: "Beregningsregel ble ikke ferdig lagret",
+        title: "Arbeidstid og beregningsregel ble ikke ferdig lagret",
         body: `${alert?.body ?? "Ukjent feil."}`,
       } satisfies IAlert;
     }
   }
 
-  return { variant: "success", title: "Beregningsregel lagret" } satisfies IAlert;
+  return { variant: "success", title: "Arbeidstid og beregningsregel lagret" } satisfies IAlert;
 }
