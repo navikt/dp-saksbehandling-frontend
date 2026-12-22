@@ -28,6 +28,7 @@ import { logger } from "~/utils/logger.utils";
 
 import { ferdigstillInnsendingAction } from "./ferdigstill-innsending-action";
 import { ferdigstillOppfolgingAction } from "./ferdigstill-oppfolging-action";
+import { lagreArbeidsnotatAction } from "./lagre-arbeidsnotat-action";
 import { lagreBarnelistePeriodeAction } from "./lagre-barneliste-periode-action";
 import { lagreGodkjentBrevIGosysAction } from "./lagre-godkjent-brev-i-gosys-action";
 import { lagreMeldingOmVedtakKildeAction } from "./lagre-melding-om-vedtak-kilde-action";
@@ -53,6 +54,9 @@ export async function handleActions(request: Request, params: ActionFunctionArgs
 
     case "lagre-notat":
       return await lagreNotatAction(request, formData);
+
+    case "lagre-arbeidsnotat":
+      return await lagreArbeidsnotatAction(request, formData);
 
     case "hent-neste-oppgave":
       return await hentNesteOppgaveAction(request, formData);

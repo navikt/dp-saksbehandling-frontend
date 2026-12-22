@@ -529,6 +529,25 @@ export function hentValideringForBeslutterNotat() {
   });
 }
 
+export function hentValideringForArbeidsnotat() {
+  return z.object({
+    _action: z.literal("lagre-arbeidsnotat"),
+    oppgaveId: z.string().min(1, "Det mangler oppgaveId i skjema"),
+    arbeidsnotat: z.string(),
+    forventetVersjon: z
+      .string()
+      .min(1, { message: "Du må skrive et tall" })
+      .regex(/^\d+$/, "Det må være et gyldig heltall")
+      .refine(
+        (val) => {
+          const num = parseInt(val, 10);
+          return num >= 0;
+        },
+        { message: "Du må skrive inn et tall" },
+      ),
+  });
+}
+
 export function hentValideringForReturnerTilSaksbehandler() {
   const gyldigeÅrsaker: saksbehandlingComponents["schemas"]["ReturnerTilSaksbehandlingAarsak"][] = [
     "PRØVINGSDATO",

@@ -29,6 +29,7 @@ import { useOppgave } from "~/hooks/useOppgave";
 import { useOptionalBehandling } from "~/hooks/useOptionalBehandling";
 import { getEnv } from "~/utils/env.utils";
 
+import { Arbeidsnotat } from "../arbeidsnotat/Arbeidsnotat";
 import { FagsystemLenker } from "../fagsystem-lenker/FagsystemLenker";
 import { OppgaveOversikt } from "../oppgave-oversikt/OppgaveOversikt";
 
@@ -106,6 +107,7 @@ export function OppgaveSidepanel() {
           <Box padding="space-16">
             {behandling && (
               <VStack gap="space-16">
+                <Arbeidsnotat key={oppgave.oppgaveId} />
                 <Avklaringer avklaringer={behandling.avklaringer} />
                 {isPending && <Loader size="large" title="Henter vurderinger" />}
                 {error && (

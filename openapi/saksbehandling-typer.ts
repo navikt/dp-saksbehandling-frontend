@@ -246,6 +246,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/innsending/opprett": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Opprett innsending */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["OpprettInnsendingRequest"];
+                };
+            };
+            responses: {
+                /** @description Innsending opprettet */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OpprettInnsendingResponse"];
+                    };
+                };
+                /** @description Ugyldig forespørsel */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpProblem"];
+                    };
+                };
+                /** @description Feil */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpProblem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/innsending/{behandlingId}/ferdigstill": {
         parameters: {
             query?: never;
@@ -544,7 +602,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Hent en oppgave ved hjelp av dens ID */
+        /**
+         * Hent en oppgave ved hjelp av dens ID
+         * @description Gjeldende arbeidsnotat returneres bare til saksbehandlere.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -586,6 +647,68 @@ export interface paths {
             };
         };
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/oppgave/{oppgaveId}/arbeidsnotat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                oppgaveId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Lagre en ny versjon av arbeidsnotatet */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    oppgaveId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ArbeidsnotatRequest"];
+                };
+            };
+            responses: {
+                /** @description Ny versjon lagret */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Arbeidsnotatversjon"];
+                    };
+                };
+                /** @description Oppgaven er avsluttet, eller arbeidsnotatet er endret siden det ble åpnet */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpProblem"];
+                    };
+                };
+                /** @description Feil */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpProblem"];
+                    };
+                };
+            };
+        };
         post?: never;
         delete?: never;
         options?: never;
@@ -1536,7 +1659,7 @@ export interface paths {
             };
             responses: {
                 /** @description Vellykket oppretting av klage og tilhørende oppgave */
-                200: {
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -2104,7 +2227,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Hent oppgave basert på behandlingId */
+        /**
+         * Hent oppgave basert på behandlingId
+         * @description Gjeldende arbeidsnotat returneres bare til saksbehandlere.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -2586,6 +2712,7 @@ export interface components {
             emneknagger: components["schemas"]["Emneknagg"][];
             tilstand: components["schemas"]["OppgaveTilstand"];
             notat?: components["schemas"]["Notat"];
+            arbeidsnotat?: components["schemas"]["Arbeidsnotat"];
             lovligeEndringer: components["schemas"]["LovligeEndringer"];
             /** Format: uuid */
             soknadId?: string;
@@ -2755,6 +2882,26 @@ export interface components {
              * @description Tidspunkt notat sist ble endret
              */
             sistEndretTidspunkt: string;
+        };
+        Arbeidsnotat: {
+            kanRedigeres: boolean;
+            gjeldendeVersjon?: components["schemas"]["Arbeidsnotatversjon"];
+        };
+        ArbeidsnotatRequest: {
+            /**
+             * Format: int32
+             * @description Gjeldende versjon da notatet ble åpnet. Bruk 0 hvis det ikke finnes et notat.
+             */
+            forventetVersjon: number;
+            tekst: string;
+        };
+        Arbeidsnotatversjon: {
+            /** Format: int32 */
+            versjon: number;
+            tekst: string;
+            opprettetAv: string;
+            /** Format: date-time */
+            opprettet: string;
         };
         NotatRequest: {
             tekst: string;
@@ -3034,6 +3181,15 @@ export interface components {
             utfall: components["schemas"]["KlageinstansUtfall"];
             journalpostIder: string[];
         };
+        /** @enum {string} */
+        InnsendingKategori: "NY_SØKNAD" | "GJENOPPTAK" | "GENERELL" | "UTDANNING" | "ETABLERING" | "KLAGE" | "ANKE" | "KLAGE_FORSKUDD" | "ETTERSENDING" | "UKJENT_SKJEMA_KODE" | "UTEN_BRUKER";
+        OpprettInnsendingRequest: {
+            ident: string;
+            /** Format: uuid */
+            sakId: string;
+            journalpostId: string;
+            kategori: components["schemas"]["InnsendingKategori"];
+        };
         FerdigstillInnsendingRequest: {
             /** Format: uuid */
             sakId?: string;
@@ -3120,6 +3276,13 @@ export interface components {
              * @description Frist for oppgaven (YYYY-MM-DD). Oppgaven settes på vent til denne dato.
              */
             frist?: string;
+        };
+        OpprettInnsendingResponse: {
+            /**
+             * Format: uuid
+             * @description ID til den opprettede Innsendingen
+             */
+            innsendingId: string;
         };
         OpprettOppfolgingResponse: {
             /**

@@ -386,6 +386,27 @@ export async function lagreNotat(request: Request, oppgaveId: string, notat: str
   }
 }
 
+export async function lagreArbeidsnotat(
+  request: Request,
+  oppgaveId: string,
+  arbeidsnotat: string,
+  forventetVersjon: number,
+) {
+  const onBehalfOfToken = await getSaksbehandlingOboToken(request);
+
+  let ret = await saksbehandlerClient.PUT("/oppgave/{oppgaveId}/arbeidsnotat", {
+    headers: getHeaders(onBehalfOfToken),
+    body: { forventetVersjon, tekst: arbeidsnotat },
+    params: {
+      path: { oppgaveId },
+    },
+  });
+
+  console.log("lagreArbeidsnotat", ret);
+  
+  return ret;
+}
+
 export async function lagreMeldingOmVedtak(
   request: Request,
   oppgaveId: string,
