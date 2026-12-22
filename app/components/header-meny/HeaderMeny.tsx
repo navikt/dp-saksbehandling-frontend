@@ -1,5 +1,5 @@
 import { MoonIcon, SunIcon } from "@navikt/aksel-icons";
-import { Button, Loader } from "@navikt/ds-react";
+import { Badge, Button, Loader } from "@navikt/ds-react";
 import classnames from "classnames";
 import { NavLink } from "react-router";
 
@@ -70,7 +70,12 @@ export function HeaderMeny({ saksbehandler }: IProps) {
             <Loader size="small" className={styles.loader} title="Henter oppgaver..." />
           )}
           {totaltAntallOppgaver > 0 && (
-            <span className={styles.antallOppgaverTilBehandling}>{totaltAntallOppgaver}</span>
+            <Badge
+              data-color="neutral"
+              count={totaltAntallOppgaver}
+              maxCount={totaltAntallOppgaver}
+              className={styles.antallOppgaverTilBehandling}
+            />
           )}
         </NavLink>
 

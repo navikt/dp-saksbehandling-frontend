@@ -8,21 +8,27 @@ import {
 } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
 import { differenceInCalendarDays, isSameDay, parseISO } from "date-fns";
+import { useState } from "react";
 
 import { useBehandling } from "~/hooks/useBehandling";
 import { useOppgave } from "~/hooks/useOppgave";
 import {
+  erNorskHelligdag,
   formaterTilNorskDato,
   maxGyldigTilOgMedDato,
   minGyldigFraOgMedDato,
 } from "~/utils/dato.utils";
 import { konverterOpplysningVerdiTilSkjemaVerdi } from "~/utils/opplysning.utils";
 import { isDatoVerdi } from "~/utils/type-guards";
-import { hentValideringForOpplysningPeriodeSkjema } from "~/utils/validering.util";
+import {
+  hentValideringForOpplysningPeriodeSkjema,
+  UGYLDIG_PRØVINGSDATO,
+} from "~/utils/validering.util";
 
 export function PrøvingsdatoInput() {
   const { readonly } = useOppgave();
   const { behandling, prøvingsdatoOpplysning } = useBehandling();
+  const [valgteRødDag, settValgteRødDag] = useState(false);
   const prøvingsdatoOpplysningPeriode = prøvingsdatoOpplysning?.perioder.at(-1);
 
   if (
@@ -52,6 +58,9 @@ export function PrøvingsdatoInput() {
   const periodeDato = parseISO(prøvingsdatoOpplysningPeriode.verdi.verdi);
   const { selectedDay, datepickerProps, inputProps } = useDatepicker({
     defaultSelected: periodeDato,
+    disableWeekends: true,
+    disabled: [erNorskHelligdag],
+    onValidate: ({ isDisabled, isWeekend }) => settValgteRødDag(isDisabled || isWeekend),
     onDateChange: (date) => {
       if (date) {
         const dato = formaterTilNorskDato(date);
@@ -78,7 +87,7 @@ export function PrøvingsdatoInput() {
           readOnly={readonly}
           form={prøvingsdatoSkjema.field("verdi").getInputProps().form}
           name={prøvingsdatoSkjema.field("verdi").getInputProps().name}
-          error={prøvingsdatoSkjema.field("verdi").error()}
+          error={valgteRødDag ? UGYLDIG_PRØVINGSDATO : prøvingsdatoSkjema.field("verdi").error()}
           label="Vurder retten fra"
           size={"small"}
         />

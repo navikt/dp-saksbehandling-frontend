@@ -51,18 +51,7 @@
 }
 
 .antallOppgaverTilBehandling {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-
-  font-size: var(--ax-font-size-small);
-
-  margin-left: var(--ax-space-4);
-  width: 22px;
-  height: 22px;
-
-  background-color: var(--ax-bg-danger-strong);
-  border-radius: var(--ax-radius-full);
+  margin-inline-start: var(--ax-space-4);
 }
 
 .loader {

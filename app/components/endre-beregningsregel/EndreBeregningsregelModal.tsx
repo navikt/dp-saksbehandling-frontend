@@ -1,10 +1,15 @@
 import {
+  BodyShort,
+  Box,
   Button,
   DatePicker,
+  Fieldset,
+  HStack,
   Modal,
   Radio,
   RadioGroup,
   Textarea,
+  TextField,
   useDatepicker,
   VStack,
 } from "@navikt/ds-react";
@@ -13,30 +18,52 @@ import { useEffect, useRef } from "react";
 import { useActionData } from "react-router";
 
 import { components } from "@/openapi/behandling-typer";
+import { useBehandling } from "~/hooks/useBehandling";
+import { useFeatureFlags } from "~/hooks/useFeatureFlags";
 import { useOppgave } from "~/hooks/useOppgave";
 import { endreBeregningsregelAction } from "~/server-side-actions/endre-beregningsregel-action";
 import {
+  BEREGNET_ARBEIDSTID_OPPLYSNINGSTYPE_ID,
   BEREGNINGSREGEL_OPPLYSNINGER,
   endreBeregningsregelSkjema,
 } from "~/utils/beregningsregel.utils";
 import {
+  formaterTilBackendDato,
   formaterTilNorskDato,
   maxGyldigTilOgMedDato,
   minGyldigFraOgMedDato,
 } from "~/utils/dato.utils";
+import { hentOpplysningsperiodePåPrøvingsdato } from "~/utils/opplysning.utils";
+
+import styles from "./EndreBeregningsregelModal.module.css";
 
 interface Props {
   behandlingId: string;
   opplysninger: components["schemas"]["RedigerbareOpplysninger"][];
   sistePrøvingsdato?: Date;
+  innrykk?: "space-16" | "space-44";
 }
 
 export function EndreBeregningsregelModal({
   behandlingId,
   opplysninger,
   sistePrøvingsdato,
+  innrykk = "space-16",
 }: Props) {
   const { readonly } = useOppgave();
+  const { featureFlags } = useFeatureFlags();
+  const { behandling } = useBehandling();
+  const arbeidstid = behandling.opplysninger.find(
+    ({ opplysningTypeId }) => opplysningTypeId === BEREGNET_ARBEIDSTID_OPPLYSNINGSTYPE_ID,
+  );
+  const arbeidstidPeriode = sistePrøvingsdato
+    ? hentOpplysningsperiodePåPrøvingsdato(
+        behandling.opplysninger,
+        BEREGNET_ARBEIDSTID_OPPLYSNINGSTYPE_ID,
+        formaterTilBackendDato(sistePrøvingsdato),
+      )
+    : arbeidstid?.perioder.at(-1);
+  const arbeidstidVerdi = arbeidstidPeriode?.verdi;
   const modalRef = useRef<HTMLDialogElement>(null);
   const actionData = useActionData<typeof endreBeregningsregelAction>();
   const form = useForm({
@@ -47,6 +74,10 @@ export function EndreBeregningsregelModal({
       _action: "endre-beregningsregel",
       behandlingId,
       beregningsregel: "" as (typeof BEREGNINGSREGEL_OPPLYSNINGER)[number],
+      arbeidstid:
+        arbeidstidVerdi?.datatype === "desimaltall"
+          ? arbeidstidVerdi.verdi.toString().replace(".", ",")
+          : "",
       begrunnelse: "",
       gyldigFraOgMed: sistePrøvingsdato ? formaterTilNorskDato(sistePrøvingsdato) : "",
     },
@@ -77,6 +108,7 @@ export function EndreBeregningsregelModal({
 
   if (
     readonly ||
+    !arbeidstid?.redigerbar ||
     opplysninger.length === 0 ||
     opplysninger.some((opplysning) => !opplysning.redigerbar)
   ) {
@@ -85,18 +117,41 @@ export function EndreBeregningsregelModal({
 
   return (
     <>
-      <Button
-        className="width-content"
-        type="button"
-        variant="secondary"
-        onClick={() => modalRef.current?.showModal()}
-      >
-        Endre beregningsregel
-      </Button>
+      <Box paddingInline={innrykk} paddingBlock={featureFlags.jul ? "space-12 space-0" : undefined}>
+        <Button
+          type="button"
+          variant={featureFlags.jul ? "primary" : "secondary"}
+          data-color={featureFlags.jul ? "success" : undefined}
+          className={featureFlags.jul ? styles.julegave : undefined}
+          onClick={() => modalRef.current?.showModal()}
+        >
+          {featureFlags.jul ? (
+            <span className={styles.gavelapp}>Endre beregningsregel</span>
+          ) : (
+            "Endre beregningsregel"
+          )}
+        </Button>
+      </Box>
       <Modal ref={modalRef} header={{ heading: "Endre beregningsregel" }}>
         <form {...form.getFormProps()}>
           <Modal.Body>
             <VStack gap="space-16">
+              <Fieldset legend="Beregnet vanlig arbeidstid per uke før tap">
+                <HStack align="start" gap="space-8" wrap={false}>
+                  <TextField
+                    {...form.getInputProps("arbeidstid")}
+                    label="Antall timer"
+                    hideLabel
+                    size="small"
+                    htmlSize={5}
+                    inputMode="decimal"
+                    error={form.field("arbeidstid").error()}
+                  />
+                  <BodyShort aria-hidden style={{ lineHeight: "2rem" }}>
+                    timer
+                  </BodyShort>
+                </HStack>
+              </Fieldset>
               <RadioGroup
                 legend="Velg beregningsregel"
                 name="beregningsregel"
@@ -112,7 +167,7 @@ export function EndreBeregningsregelModal({
               </RadioGroup>
               <Textarea
                 {...form.getInputProps("begrunnelse")}
-                label="Begrunnelse"
+                label="Begrunnelse for arbeidstid og beregningsregel"
                 resize="vertical"
                 error={form.field("begrunnelse").error()}
               />

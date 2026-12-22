@@ -1,8 +1,13 @@
+import { isWeekend, parse } from "date-fns";
 import { z } from "zod";
 
 import { components } from "@/openapi/behandling-typer";
 import { components as saksbehandlingComponents } from "@/openapi/saksbehandling-typer";
+import { PRØVINGSDATO_OPPLYSNINGSTYPE_ID } from "~/utils/behandling.utils";
+import { erNorskHelligdag } from "~/utils/dato.utils";
 import { logger } from "~/utils/logger.utils";
+
+export const UGYLDIG_PRØVINGSDATO = "Prøvingsdato kan ikke være i helgen eller på en helligdag.";
 
 export type NyBehandlingType =
   | "RETT_TIL_DAGPENGER_MANUELL"
@@ -27,7 +32,21 @@ export function hentValideringForOpplysningPeriodeSkjema(
     .refine(erGyldigOpplysningsperiode, {
       message: "Til og med må være samme dag som eller etter fra og med",
       path: ["gyldigTilOgMed"],
-    });
+    })
+    .refine(
+      ({ opplysningTypeId, verdi }) => {
+        if (opplysningTypeId !== PRØVINGSDATO_OPPLYSNINGSTYPE_ID) {
+          return true;
+        }
+
+        const dato = parse(verdi, "dd.MM.yyyy", new Date());
+        return !isWeekend(dato) && !erNorskHelligdag(dato);
+      },
+      {
+        message: UGYLDIG_PRØVINGSDATO,
+        path: ["verdi"],
+      },
+    );
 }
 
 export function hentValideringForEndreOpplysningPeriodeSkjema(
@@ -90,7 +109,7 @@ export function hentValideringForSlettPeriode() {
   });
 }
 
-function hentValideringForOpplysningVerdi(datatype: components["schemas"]["DataType"]) {
+export function hentValideringForOpplysningVerdi(datatype: components["schemas"]["DataType"]) {
   switch (datatype) {
     case "heltall":
       return z

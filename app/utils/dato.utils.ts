@@ -1,4 +1,4 @@
-import { format, parse } from "date-fns";
+import { differenceInCalendarDays, format, parse } from "date-fns";
 import { nb } from "date-fns/locale";
 
 /**
@@ -64,4 +64,39 @@ export function minGyldigFraOgMedDato() {
 
 export function maxGyldigTilOgMedDato() {
   return new Date(new Date().getFullYear() + 10, 11, 31);
+}
+
+export function erNorskHelligdag(dato: Date) {
+  const måned = dato.getMonth() + 1;
+  const dag = dato.getDate();
+  if (
+    (måned === 1 && dag === 1) ||
+    (måned === 5 && (dag === 1 || dag === 17)) ||
+    (måned === 12 && (dag === 25 || dag === 26))
+  ) {
+    return true;
+  }
+
+  const dagerFraPåskedag = differenceInCalendarDays(dato, førstePåskedag(dato.getFullYear()));
+  return [-3, -2, 0, 1, 39, 49, 50].includes(dagerFraPåskedag);
+}
+
+function førstePåskedag(år: number) {
+  const gyllentall = år % 19;
+  const århundre = Math.floor(år / 100);
+  const årIRestenAvÅrhundret = år % 100;
+  const månekorreksjon = Math.floor((århundre - Math.floor((århundre + 8) / 25) + 1) / 3);
+  const fullmåne =
+    (19 * gyllentall + århundre - Math.floor(århundre / 4) - månekorreksjon + 15) % 30;
+  const ukedagsjustering =
+    (32 +
+      2 * (århundre % 4) +
+      2 * Math.floor(årIRestenAvÅrhundret / 4) -
+      fullmåne -
+      (årIRestenAvÅrhundret % 4)) %
+    7;
+  const korreksjon = Math.floor((gyllentall + 11 * fullmåne + 22 * ukedagsjustering) / 451);
+  const påskedag = fullmåne + ukedagsjustering - 7 * korreksjon + 114;
+
+  return new Date(år, Math.floor(påskedag / 31) - 1, (påskedag % 31) + 1);
 }

@@ -1,6 +1,7 @@
 import { PropsWithChildren, useState } from "react";
 import { createContext } from "react";
 
+import { PRØVINGSDATO_OPPLYSNINGSTYPE_ID } from "~/utils/behandling.utils";
 import { isDatoVerdi } from "~/utils/type-guards";
 
 import { components } from "../../openapi/behandling-typer";
@@ -28,7 +29,7 @@ export function BehandlingProvider({
 }: PropsWithChildren<IBehandlingProviderType>) {
   const [visArvedeOpplysninger, setVisArvedeOpplysninger] = useState(true);
   const prøvingsdatoOpplysning = behandling.opplysninger.find(
-    (opplysning) => opplysning.opplysningTypeId === "0194881f-91d1-7df2-ba1d-4533f37fcc76",
+    (opplysning) => opplysning.opplysningTypeId === PRØVINGSDATO_OPPLYSNINGSTYPE_ID,
   );
 
   const sistePrøvingsdatoOpplysningperiode = prøvingsdatoOpplysning?.perioder.at(-1);

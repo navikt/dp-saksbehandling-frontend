@@ -3,6 +3,8 @@ import { isDefined } from "~/utils/type-guards";
 
 import { components } from "../../openapi/behandling-typer";
 
+export const PRØVINGSDATO_OPPLYSNINGSTYPE_ID = "0194881f-91d1-7df2-ba1d-4533f37fcc76";
+
 export function alleRegelsett(
   behandling: Pick<
     components["schemas"]["Behandling"],
