@@ -4,10 +4,9 @@ import { z } from "zod";
 import { components } from "@/openapi/behandling-typer";
 import { components as saksbehandlingComponents } from "@/openapi/saksbehandling-typer";
 import { PRØVINGSDATO_OPPLYSNINGSTYPE_ID } from "~/utils/behandling.utils";
-import { erNorskHelligdag } from "~/utils/dato.utils";
 import { logger } from "~/utils/logger.utils";
 
-export const UGYLDIG_PRØVINGSDATO = "Prøvingsdato kan ikke være i helgen eller på en helligdag.";
+export const UGYLDIG_PRØVINGSDATO = "Prøvingsdato kan ikke være på en lørdag eller søndag.";
 
 export type NyBehandlingType =
   | "RETT_TIL_DAGPENGER_MANUELL"
@@ -40,7 +39,7 @@ export function hentValideringForOpplysningPeriodeSkjema(
         }
 
         const dato = parse(verdi, "dd.MM.yyyy", new Date());
-        return !isWeekend(dato) && !erNorskHelligdag(dato);
+        return !isWeekend(dato);
       },
       {
         message: UGYLDIG_PRØVINGSDATO,
