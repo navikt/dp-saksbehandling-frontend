@@ -338,7 +338,7 @@ export const mockDpSaksbehandling = [
       return response("default").json(defaultError, { status: 500 });
     }
 
-    return response(200).json(konverterOppgaveTilListeOppgave(klage));
+    return response(201).json(konverterOppgaveTilListeOppgave(klage));
   }),
 
   // Ferdigstill behandling (steg 1 av medhold/delvis medhold-flyten)
