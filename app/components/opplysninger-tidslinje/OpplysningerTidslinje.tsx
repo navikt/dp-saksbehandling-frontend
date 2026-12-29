@@ -5,6 +5,7 @@ import { add, sub } from "date-fns";
 import { useParams, useSearchParams } from "react-router";
 
 import { components } from "@/openapi/behandling-typer";
+import { renderIkkeVurdertePerioder } from "~/components/ikke-vurdert-perioder/renderIkkeVurdertePerioder";
 import { LoadingLink } from "~/components/loading-link/LoadingLink";
 import { TidslinjeNavigering } from "~/components/tidslinje-navigering/TidslinjeNavigering";
 import { useBehandling } from "~/hooks/useBehandling";
@@ -209,6 +210,12 @@ export function OpplysningerTidslinje(props: IProps) {
                   </div>
                 </Timeline.Period>
               );
+            })}
+
+            {renderIkkeVurdertePerioder({
+              perioder: opplysning.perioder,
+              startGrense: tidslinjeStartSlutt.start,
+              sluttGrense: tidslinjeStartSlutt.end,
             })}
           </Timeline.Row>
         ))}
