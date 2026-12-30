@@ -52,7 +52,7 @@
     "@portabletext/editor": "8.3.0",
     "@portabletext/keyboard-shortcuts": "3.0.2",
     "@portabletext/plugin-list-index": "^2.0.31",
-    "@portabletext/react": "8.0.2",
+    "@portabletext/react": "8.0.3",
     "@portabletext/to-html": "6.0.0",
     "@portabletext/toolbar": "9.0.32",
     "@react-router/node": "8.3.0",
