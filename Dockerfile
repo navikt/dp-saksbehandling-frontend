@@ -1,4 +1,4 @@
-FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/node:24@sha256:8e2c232477ac55cf3ae57b491bf7156ab4676771f174e31c927aa54fc8924e54 AS runtime
+FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/node:24@sha256:7e7adb603dabbbaf251232a5b363ab425791166d1f872c0be022fa71c2241209 AS runtime
 WORKDIR /app
 
 ARG NODE_ENV=production
